@@ -66,8 +66,8 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           }}
         >
           <select style={{ marginLeft: 4 }}>
-            <option value="en">English</option>
-            <option value="ar">Arabic</option>
+            <option value="en" style={{color: "#000"}}>English</option>
+            <option value="ar" style={{color: "#000"}}>Arabic</option>
           </select>
         </div>
       </div>
