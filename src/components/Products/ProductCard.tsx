@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 
 interface Product {
@@ -14,6 +15,7 @@ interface ProductCardProps {
   product: Product;
   hovered: number | null;
   setHovered: (id: number | null) => void;
+  onAddToCart: () => void;
 }
 
 function Stars({ count = 5 }: { count?: number }) {
@@ -26,7 +28,7 @@ function Stars({ count = 5 }: { count?: number }) {
   );
 }
 
-export default function ProductCard({ product, hovered, setHovered }: ProductCardProps) {
+export default function ProductCard({ product, hovered, setHovered, onAddToCart }: ProductCardProps) {
   return (
     <div
       style={{
@@ -41,34 +43,8 @@ export default function ProductCard({ product, hovered, setHovered }: ProductCar
       onMouseEnter={() => setHovered(product.id)}
       onMouseLeave={() => setHovered(null)}
     >
-      {/* Image & Overlay */}
-      <div style={{ position: "relative", width: "100%", height: 220, overflow: "hidden" }}>
-        <img
-          src={product.image}
-          alt={product.title}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-        {/* Discount badge */}
-        {product.discount > 0 && (
-          <span
-            style={{
-              position: "absolute",
-              top: 12,
-              left: 12,
-              background: "#DB4444",
-              color: "#fff",
-              borderRadius: 8,
-              padding: "4px 10px",
-              fontWeight: 600,
-              fontSize: 14,
-              zIndex: 2,
-            }}
-          >
-            -{product.discount}%
-          </span>
-        )}
-        {/* Eye & Heart icons */}
-        <span
+                {/* Eye & Heart icons */}
+                <span
           style={{
             position: "absolute",
             top: 12,
@@ -104,14 +80,42 @@ export default function ProductCard({ product, hovered, setHovered }: ProductCar
         >
           <svg width="18" height="18" fill="none" stroke="#DB4444" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
         </span>
+      {/* Image & Overlay */}
+      <div style={{position: "relative",  width: "100%", height: 220, overflow: "hidden", margin: "0 auto" }}>
+        
+        <img
+          src={product.image}
+          alt={product.title}
+          style={{ width: "70%", height: "100%", objectFit: "contain", margin: "0 auto" }}
+        />
+        {/* Discount badge */}
+        {product.discount > 0 && (
+          <span
+            style={{
+              position: "absolute",
+              top: 12,
+              left: 12,
+              background: "#DB4444",
+              color: "#fff",
+              borderRadius: 8,
+              padding: "4px 10px",
+              fontWeight: 600,
+              fontSize: 14,
+              zIndex: 2,
+            }}
+          >
+            -{product.discount}%
+          </span>
+        )}
+
         {/* Add to Cart Button (animated) */}
-        <div
+        <div 
           style={{
             position: "absolute",
             left: 0,
             bottom: hovered === product.id ? 0 : -50,
             width: "100%",
-            background: "#DB4444",
+            background: "#000",
             color: "#fff",
             textAlign: "center",
             fontWeight: 600,
@@ -123,6 +127,7 @@ export default function ProductCard({ product, hovered, setHovered }: ProductCar
             transition: "all 0.35s cubic-bezier(.4,0,.2,1)",
             zIndex: 3,
           }}
+          onClick={onAddToCart}
         >
           Add to Cart
         </div>

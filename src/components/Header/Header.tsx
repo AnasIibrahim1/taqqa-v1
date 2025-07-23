@@ -1,12 +1,13 @@
 "use client"
 import React, { useState, useEffect } from "react";
 import SearchBar from "@/components/SearchBar/SearchBar";
+import Link from "next/link";
 
 const headerHeight = "120px";
 const topBarHeight = "40px";
 const lowerBarHeight = "80px";
 
-export default function Header() {
+export default function Header({ cartCount = 0 }: { cartCount?: number }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -150,6 +151,7 @@ export default function Header() {
               </span>
             </div>
             {/* Cart Icon with badge */}
+            <Link href="/cart">
             <div style={{ position: "relative", marginLeft: 16 }}>
               <span style={{ fontSize: 24, cursor: "pointer" }}>🛒</span>
               <span
@@ -162,11 +164,16 @@ export default function Header() {
                   borderRadius: "50%",
                   padding: "2px 7px",
                   fontSize: 12,
+                  fontWeight: 700,
+                  minWidth: 18,
+                  textAlign: "center",
+                  zIndex: 5,
                 }}
               >
-                3
+                {cartCount}
               </span>
             </div>
+            </Link>
           </div>
         </div>
         {/* Mobile Menu */}

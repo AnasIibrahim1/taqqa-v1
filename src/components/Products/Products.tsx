@@ -1,7 +1,8 @@
 "use client"
-import React, { useState } from "react";
-import Button from "@/components/Button/Button";
+import React, { useState, useContext } from "react";
 import ProductCard from "./ProductCard";
+import { CartContext } from "@/app/layout";
+import Button from "@/components/Button/Button";
 
 export interface Product {
   id: number;
@@ -20,7 +21,7 @@ interface ProductsProps {
 const defaultProducts: Product[] = [
   {
     id: 1,
-    image: "/images/product1.jpg",
+    image: "/images/car.svg",
     title: "Wireless Headphones",
     price: 120,
     oldPrice: 150,
@@ -29,7 +30,7 @@ const defaultProducts: Product[] = [
   },
   {
     id: 2,
-    image: "/images/product2.jpg",
+    image: "/images/Playstation.svg",
     title: "Smart Watch",
     price: 80,
     oldPrice: 100,
@@ -38,7 +39,7 @@ const defaultProducts: Product[] = [
   },
   {
     id: 3,
-    image: "/images/product3.jpg",
+    image: "/images/tgmel.svg",
     title: "Bluetooth Speaker",
     price: 60,
     oldPrice: null,
@@ -47,7 +48,7 @@ const defaultProducts: Product[] = [
   },
   {
     id: 4,
-    image: "/images/product4.jpg",
+    image: "/images/tshirt.svg",
     title: "Fitness Tracker",
     price: 45,
     oldPrice: 60,
@@ -77,6 +78,7 @@ const defaultProducts: Product[] = [
 export default function Products({ products }: ProductsProps) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const { addToCart } = useContext(CartContext);
 
   // Example for fetching data from API:
   // const [products, setProducts] = useState<Product[]>([]);
@@ -99,7 +101,7 @@ export default function Products({ products }: ProductsProps) {
         }}
       >
         {visibleProducts.map((product) => (
-          <ProductCard key={product.id} product={product} hovered={hovered} setHovered={setHovered} />
+          <ProductCard key={product.id} product={product} hovered={hovered} setHovered={setHovered} onAddToCart={addToCart} />
         ))}
       </div>
       {/* View all products button */}
