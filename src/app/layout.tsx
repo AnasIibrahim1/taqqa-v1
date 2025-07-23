@@ -16,9 +16,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body style={{minHeight:'100vh'}}>
+      <body>
         <Header />
-        {children}
+        <div style={{ minHeight: "calc(100vh - 180px)", display: "flex", flexDirection: "column" }}>
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

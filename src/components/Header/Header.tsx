@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import SearchBar from "@/components/SearchBar/SearchBar";
 
 const headerHeight = "120px";
@@ -8,6 +8,16 @@ const lowerBarHeight = "80px";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 900 && menuOpen) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [menuOpen]);
 
   return (
     <header style={{ width: "100%", boxShadow: "0 2px 8px rgba(0,0,0,0.05)", position: "relative", zIndex: 10 }}>
