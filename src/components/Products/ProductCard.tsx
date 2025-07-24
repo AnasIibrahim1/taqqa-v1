@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface Product {
   id: number;
@@ -32,7 +33,8 @@ function Stars({ count = 5 }: { count?: number }) {
 
 export default function ProductCard({ product, hovered, setHovered, onAddToCart }: ProductCardProps) {
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
-
+  const router = useRouter();
+  
   return (
     <div
       style={{
@@ -49,21 +51,24 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
     >
       {/* Eye & Heart icons */}
       <span
-        style={{
-          position: "absolute",
-          top: 50,
-          right: 12,
-          background: "rgba(255,255,255,0.9)",
-          borderRadius: "50%",
-          width: 32,
-          height: 32,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-          zIndex: 2,
-        }}
-      >
+      style={{
+        position: "absolute",
+        top: 50,
+        right: 12,
+        background: "rgba(255,255,255,0.9)",
+        borderRadius: "50%",
+        width: 32,
+        height: 32,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+        zIndex: 2,
+        cursor: "pointer"
+      }}
+      onClick={() => router.push(`/product/${product.id}`)}
+      title="View Product"
+    >
         <svg width="18" height="18" fill="none" stroke="#222" strokeWidth="2" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
       </span>
       <span

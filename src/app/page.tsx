@@ -165,8 +165,10 @@ const boxList = [
       <Ads adsImages={adsImage} width="100%" height="450px" responsiveWidth="100%"/>
     </div>
 
-        {/* Our Products */}
-        <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
+
+
+    {/* Our Products */}
+<div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
 <Titles title="Our Products" />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Explore Our Products</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>

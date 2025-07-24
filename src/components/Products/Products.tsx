@@ -4,6 +4,7 @@ import ProductCard from "./ProductCard";
 import { useCart } from "@/context/CartContext";
 import Button from "@/components/Button/Button";
 import { AnimatePresence, motion } from "framer-motion";
+import { products as defaultProducts } from "@/data/products";
 
 export interface Product {
   id: number;
@@ -19,119 +20,6 @@ export interface Product {
 interface ProductsProps {
   products?: Product[];
 }
-
-const defaultProducts: Product[] = [
-  {
-    id: 1,
-    image: "/images/car.svg",
-    title: "Wireless Headphones",
-    price: 120,
-    oldPrice: 150,
-    discount: 20,
-    reviews: 12,
-    colors: ['#EEFF61', '#DB4444']
-  },
-  {
-    id: 2,
-    image: "/images/Playstation.svg",
-    title: "Smart Watch",
-    price: 80,
-    oldPrice: 100,
-    discount: 20,
-    reviews: 8,
-  },
-  {
-    id: 3,
-    image: "/images/tgmel.svg",
-    title: "Bluetooth Speaker",
-    price: 60,
-    oldPrice: null,
-    discount: 0,
-    reviews: 5,
-  },
-  {
-    id: 4,
-    image: "/images/tshirt.svg",
-    title: "Fitness Tracker",
-    price: 45,
-    oldPrice: 60,
-    discount: 25,
-    reviews: 20,
-  },
-   {
-    id: 5,
-    image: "/images/car.svg",
-    title: "Wireless Headphones",
-    price: 120,
-    oldPrice: 150,
-    discount: 20,
-    reviews: 12,
-  },
-  {
-    id: 6,
-    image: "/images/Playstation.svg",
-    title: "Smart Watch",
-    price: 80,
-    oldPrice: 100,
-    discount: 20,
-    reviews: 8,
-  },
-  {
-    id: 7,
-    image: "/images/tgmel.svg",
-    title: "Bluetooth Speaker",
-    price: 60,
-    oldPrice: null,
-    discount: 0,
-    reviews: 5,
-  },
-  {
-    id: 8,
-    image: "/images/tshirt.svg",
-    title: "Fitness Tracker",
-    price: 45,
-    oldPrice: 60,
-    discount: 25,
-    reviews: 20
-  },
-  {
-    id: 9,
-    image: "/images/car.svg",
-    title: "Wireless Headphones",
-    price: 120,
-    oldPrice: 150,
-    discount: 20,
-    reviews: 12,
-  },
-  {
-    id: 10,
-    image: "/images/Playstation.svg",
-    title: "Smart Watch",
-    price: 80,
-    oldPrice: 100,
-    discount: 20,
-    reviews: 8,
-  },
-  {
-    id: 11,
-    image: "/images/tgmel.svg",
-    title: "Bluetooth Speaker",
-    price: 60,
-    oldPrice: null,
-    discount: 0,
-    reviews: 5,
-  },
-  {
-    id: 12,
-    image: "/images/tshirt.svg",
-    title: "Fitness Tracker",
-    price: 45,
-    oldPrice: 60,
-    discount: 25,
-    reviews: 20,
-    
-  },
-];
 
 const gridVariants = {
   visible: { transition: { staggerChildren: 0.08 } },
