@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
-import React from "react";
+import React, { useState } from "react";
 
 interface Product {
   id: number;
@@ -9,6 +10,7 @@ interface Product {
   oldPrice?: number | null;
   discount: number;
   reviews: number;
+  colors?: string[]; // HEX color codes
 }
 
 interface ProductCardProps {
@@ -29,6 +31,8 @@ function Stars({ count = 5 }: { count?: number }) {
 }
 
 export default function ProductCard({ product, hovered, setHovered, onAddToCart }: ProductCardProps) {
+  const [selectedColor, setSelectedColor] = useState<number | null>(null);
+
   return (
     <div
       style={{
@@ -43,46 +47,45 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
       onMouseEnter={() => setHovered(product.id)}
       onMouseLeave={() => setHovered(null)}
     >
-                {/* Eye & Heart icons */}
-                <span
-          style={{
-            position: "absolute",
-            top: 12,
-            right: 44,
-            background: "rgba(255,255,255,0.9)",
-            borderRadius: "50%",
-            width: 32,
-            height: 32,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-            zIndex: 2,
-          }}
-        >
-          <svg width="18" height="18" fill="none" stroke="#222" strokeWidth="2" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        </span>
-        <span
-          style={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            background: "rgba(255,255,255,0.9)",
-            borderRadius: "50%",
-            width: 32,
-            height: 32,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-            zIndex: 2,
-          }}
-        >
-          <svg width="18" height="18" fill="none" stroke="#DB4444" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
-        </span>
+      {/* Eye & Heart icons */}
+      <span
+        style={{
+          position: "absolute",
+          top: 50,
+          right: 12,
+          background: "rgba(255,255,255,0.9)",
+          borderRadius: "50%",
+          width: 32,
+          height: 32,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+          zIndex: 2,
+        }}
+      >
+        <svg width="18" height="18" fill="none" stroke="#222" strokeWidth="2" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
+      <span
+        style={{
+          position: "absolute",
+          top: 12,
+          right: 12,
+          background: "rgba(255,255,255,0.9)",
+          borderRadius: "50%",
+          width: 32,
+          height: 32,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+          zIndex: 2,
+        }}
+      >
+        <svg width="18" height="18" fill="none" stroke="#DB4444" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
+      </span>
       {/* Image & Overlay */}
       <div style={{position: "relative",  width: "100%", height: 220, overflow: "hidden", margin: "0 auto", backgroundColor: "#F5F5F5" }}>
-        
         <img
           src={product.image}
           alt={product.title}
@@ -107,7 +110,6 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
             -{product.discount}%
           </span>
         )}
-
         {/* Add to Cart Button (animated) */}
         <div 
           style={{
@@ -145,7 +147,30 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           <Stars />
           <span style={{ color: "#888", fontSize: 14, fontWeight: 600 }}>({product.reviews})</span>
         </div>
+        {/* Show color circles if product.colors exists */}
+        {product.colors && product.colors.length > 0 && (
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
+            {product.colors.map((color, idx) => (
+              <span
+                key={color + idx}
+                style={{
+                  width: 20,
+                  height: 20,
+                  borderRadius: "50%",
+                  background: color,
+                  border: "2px solid #eee",
+                  display: "inline-block",
+                  boxShadow: "0 1px 3px rgba(0,0,0,0.07)",
+                  outline: selectedColor === idx ? "1px solid black" : "none",
+                  outlineOffset: 1,
+                  cursor: "pointer",
+                }}
+                onClick={() => setSelectedColor(idx)}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
-} 
+}

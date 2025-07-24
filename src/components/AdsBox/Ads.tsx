@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 
 
 
-export default function Ads({adsImages, width, responsiveWidth}: {adsImages: any[], width: any, responsiveWidth: any}) {
+export default function Ads({adsImages, width, responsiveWidth, height}: {adsImages: any[], width: any, responsiveWidth: any, height?: any}) {
   const [current, setCurrent] = useState(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -29,7 +29,7 @@ export default function Ads({adsImages, width, responsiveWidth}: {adsImages: any
         style={{
           position: "relative",
           width: width,
-          height: 350,
+          height: height ? height : 350,
           margin: "0 auto",
           borderRadius: 16,
           overflow: "hidden",
