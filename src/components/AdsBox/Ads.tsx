@@ -1,14 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 import React, { useState, useEffect, useRef } from "react";
 
-const adsImages = [
-  "/images/ads.png",
-  "/images/ads.png",
-  "/images/ads.png",
-  "/images/ads.png",
-];
 
-export default function Ads() {
+
+export default function Ads({adsImages, width, responsiveWidth}: {adsImages: any[], width: any, responsiveWidth: any}) {
   const [current, setCurrent] = useState(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -32,8 +28,7 @@ export default function Ads() {
         className="ads-box-responsive"
         style={{
           position: "relative",
-          width: "100%",
-          maxWidth: 900,
+          width: width,
           height: 350,
           margin: "0 auto",
           borderRadius: 16,
@@ -65,41 +60,47 @@ export default function Ads() {
           />
         ))}
         {/* Dots */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 18,
-            left: 0,
-            width: "100%",
-            display: "flex",
-            justifyContent: "center",
-            gap: 10,
-            zIndex: 10,
-          }}
-        >
-          {adsImages.map((_, idx) => (
-            <span
-              key={idx}
-              onClick={() => goTo(idx)}
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: "50%",
-                background: idx === current ? "#DB4444" : "#fff",
-                border: "2px solid #DB4444",
-                cursor: "pointer",
-                transition: "background 0.3s, border 0.3s",
-                display: "inline-block",
-              }}
-            />
-          ))}
-        </div>
+        {adsImages.length > 1 && (
+          <div
+            style={{
+              position: "absolute",
+              bottom: 18,
+              left: 0,
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              gap: 10,
+              zIndex: 10,
+            }}
+          >
+            {adsImages.map((_, idx) => (
+              <span
+                key={idx}
+                onClick={() => goTo(idx)}
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: "50%",
+                  background: idx === current ? "#DB4444" : "#fff",
+                  border: "2px solid #DB4444",
+                  cursor: "pointer",
+                  transition: "background 0.3s, border 0.3s",
+                  display: "inline-block",
+                }}
+              />
+            ))}
+          </div>
+        )}
       </div>
       <style>{`
         .ads-box-responsive {
           width: 100%;
-          max-width: 900px;
           height: 350px;
+        }
+          @media (max-width: 1023px) {
+          .ads-box-responsive {
+            width: ${responsiveWidth} !important;
+          }
         }
         @media (max-width: 700px) {
           .ads-box-responsive {

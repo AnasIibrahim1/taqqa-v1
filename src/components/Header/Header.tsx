@@ -33,6 +33,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           padding: "0 2rem",
           fontSize: "0.95rem",
           position: "relative",
+          
         }}
       >
         {/* Centered Sale Statement */}
@@ -81,6 +82,8 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           padding: "0 2rem",
           background: "#fff",
           flexWrap: "wrap",
+          maxWidth: 1400,
+          margin: "0 auto",
         }}
       >
         {/* Logo */}
@@ -116,7 +119,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
             style={{
               position: "absolute",
               left: "50%",
-              transform: "translateX(-50%)",
+              transform: "translateX(-100%)",
               display: "flex",
               gap: "2rem",
               transition: "all 0.2s",

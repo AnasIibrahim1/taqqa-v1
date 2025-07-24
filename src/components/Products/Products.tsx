@@ -92,7 +92,7 @@ export default function Products({ products }: ProductsProps) {
   const visibleProducts = showAll || usedProducts.length <= 4 ? usedProducts : usedProducts.slice(0, 4);
 
   return (
-    <div style={{ width: "100%", maxWidth: 1200, margin: "0 auto", padding: "2rem 0" }}>
+    <div style={{ width: "100%", margin: "0 auto", padding: "2rem 0" }}>
       <div
         style={{
           display: "grid",

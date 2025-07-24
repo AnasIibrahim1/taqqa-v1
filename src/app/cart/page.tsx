@@ -57,7 +57,7 @@ export default function CartPage() {
   const discountedTotal = appliedCoupon === "save10" ? total * 0.9 : total;
 
   return (
-    <div style={{ width: "80%", margin: "40px auto", padding: 24 }}>
+    <div style={{ width: "100%", margin: "40px auto" }}>
       {/* Cart Table as Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 24 }}>
         {/* Header Row */}

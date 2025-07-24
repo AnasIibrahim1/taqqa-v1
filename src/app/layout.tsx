@@ -20,7 +20,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <CartContext.Provider value={{ cartCount, addToCart }}>
           <Header cartCount={cartCount} />
-          <div style={{ minHeight: "calc(100vh - 180px)", display: "flex", flexDirection: "column" }}>
+          <div style={{ 
+            minHeight: "calc(100vh - 180px)", display: "flex", flexDirection: "column", maxWidth: 1400, margin: "0 auto", padding: "0 2rem"
+            
+            }}>
             {children}
           </div>
           <Footer />
