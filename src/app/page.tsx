@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 import Ads from "@/components/AdsBox/Ads";
-import Arrivals_Box from "@/components/Box/Arrivals_Box";
 import Box from "@/components/Box/Box";
 import GoUp from "@/components/GoUp/GoUp";
 import Pagination from "@/components/Pagination/Pagination";
@@ -10,6 +10,7 @@ import Timer from "@/components/Timer/Timer";
 import Titles from "@/components/Titles/Titles";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ArrivalsGrid } from "@/components/Box/Arrivals_Box";
 
 export default function Home() {
 const boxList = [
@@ -174,27 +175,15 @@ const boxList = [
     </div>
 
             {/* Featured Products */}
-            <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px",}}>
+            <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px", marginBottom:"100px"}}>
 <Titles title="Featured" />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>New Arrivals</h1>
-<div className="parent">
-  <div className="div1">
-    <Arrivals_Box {...featuredArrivals[0]} />
-  </div>
-  <div className="div2">
-    <Arrivals_Box {...featuredArrivals[1]} />
-  </div>
-  <div className="div3">
-    <Arrivals_Box {...featuredArrivals[2]} />
-  </div>
-  <div className="div4">
-    <Arrivals_Box {...featuredArrivals[3]} />
-  </div>
+<ArrivalsGrid list={featuredArrivals} />
 </div>
-    </div>
+
 
 {/* Specials*/}
-<div style={{width:"100%", display:"flex", flexDirection:"row", justifyContent:"space-around", alignItems:"center", flexWrap:"wrap", marginBottom:"100px"}}>
+<div style={{width:"100%", display:"flex", flexDirection:"row", justifyContent:"space-around", alignItems:"center", flexWrap:"wrap", gap:"20px", margin:"100px 0px"}}>
 <div style={{display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", flexWrap:"wrap", gap:"10px"}}>
 <div style={{padding:"15px", backgroundColor:"rgba(47, 46, 48, 0.3)", borderRadius:"50%", display:"flex", justifyContent:"center", alignItems:"center"}}>
 <div style={{width:"fit-content", height:"fit-content", backgroundColor:"#000", borderRadius:"50%", overflow:"hidden", padding:"5px"}}>
@@ -212,9 +201,8 @@ const boxList = [
 <div style={{padding:"15px", backgroundColor:"rgba(47, 46, 48, 0.3)", borderRadius:"50%", display:"flex", justifyContent:"center", alignItems:"center"}}>
 <div style={{width:"fit-content", height:"fit-content", backgroundColor:"#000", borderRadius:"50%", overflow:"hidden", padding:"5px"}}>
       <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
-        <circle cx="6.5" cy="16.5" r="2.5"/>
-        <circle cx="16.5" cy="16.5" r="2.5"/>
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
       </svg>
     </div>
 </div>
@@ -225,9 +213,8 @@ const boxList = [
 <div style={{padding:"15px", backgroundColor:"rgba(47, 46, 48, 0.3)", borderRadius:"50%", display:"flex", justifyContent:"center", alignItems:"center"}}>
 <div style={{width:"fit-content", height:"fit-content", backgroundColor:"#000", borderRadius:"50%", overflow:"hidden", padding:"5px"}}>
       <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
-        <circle cx="6.5" cy="16.5" r="2.5"/>
-        <circle cx="16.5" cy="16.5" r="2.5"/>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4"/>
       </svg>
     </div>
 </div>
@@ -238,35 +225,6 @@ const boxList = [
 
 
 <GoUp />
-    <style jsx>{`
-.parent {
-width: 100%;
-height: 50%;
-margin: 0 auto;
-gap: 20px;
-display: grid;
-grid-template-columns: repeat(4, 1fr) 0;
-grid-template-rows: repeat(5, 1fr);
-
-}
-
-.div1 { grid-area: 1 / 1 / 6 / 3; }
-.div2 { grid-area: 1 / 3 / 3 / 5; }
-.div3 { grid-area: 2 / 3 / 5 / 4; }
-.div4 { grid-area: 2 / 4 / 5 / 5; }
-
-      @media (max-width: 768px) {
-        .parent {
-          grid-template-columns: 1fr;
-          grid-template-rows: repeat(4, 300px);
-          height: auto;
-        }
-        
-        .div1, .div2, .div3, .div4 {
-          grid-area: auto;
-        }
-      }
-    `}</style>
    </>
    
   );
