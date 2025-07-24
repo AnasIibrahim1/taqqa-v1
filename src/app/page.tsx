@@ -229,21 +229,3 @@ const boxList = [
    
   );
 }
-{/*
-
-*/}
-{/* 
-
-   <Timer days={3} />
-   <Products />
-   <Titles title="Hello World" />
-   <Pagination pageSize={6}>
-   {boxList.map((box, idx) => (
-  <Box key={idx} icon={box.icon} title={box.title} />
-))}
-</Pagination>
-   <div style={{width:"100%", height:"350px", backgroundColor:"#eee", borderRadius:"16px", overflow:"hidden"}}>
-   <Ads adsImages={adsImage} width="100%" responsiveWidth="100%"/>
-   </div>
-   <GoUp />
-*/}

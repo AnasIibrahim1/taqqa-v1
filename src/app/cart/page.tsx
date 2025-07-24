@@ -2,43 +2,16 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
-
-const initialCart = [
-  {
-    id: 1,
-    title: "Wireless Headphones",
-    image: "/images/car.svg",
-    price: 120,
-    quantity: 1,
-  },
-  {
-    id: 2,
-    title: "Smart Watch",
-    image: "/images/Playstation.svg",
-    price: 80,
-    quantity: 2,
-  },
-  {
-    id: 3,
-    title: "Smart Watch",
-    image: "/images/Playstation.svg",
-    price: 80,
-    quantity: 2,
-  },
-];
+import { useCart } from "@/context/CartContext";
 
 export default function CartPage() {
-  const [cart, setCart] = useState(initialCart);
+  const { cart, removeFromCart, updateQuantity } = useCart();
   const [coupon, setCoupon] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const router = useRouter();
 
   const handleQuantity = (id: number, qty: number) => {
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, quantity: Math.max(1, qty) } : item
-      )
-    );
+    updateQuantity(id, Math.max(1, qty));
   };
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -73,7 +46,7 @@ export default function CartPage() {
               <img src={item.image} alt={item.title} style={{ width: 60, height: 60, borderRadius: 8, objectFit: 'cover' }} />
               {/* Remove X icon */}
               <span
-                // onClick={() => removeFromCart(item.id)}
+                onClick={() => removeFromCart(item.id)}
                 style={{
                   position: 'absolute',
                   top: 2,
@@ -139,13 +112,13 @@ export default function CartPage() {
           onChange={(e) => setCoupon(e.target.value)}
           style={{ border: "1px solid #ccc", borderRadius: 4, padding: 10, minWidth: "20%" }}
         />
-        <Button paddingX="10" background="#DB4444" style={{ fontWeight:400, width: "15%", color:"white", border: "1px solid rgba(0, 0, 0, 0.5)", borderRadius: 4, padding: 10 }} onClick={handleApplyCoupon}>
+        <Button paddingX="10" background="#DB4444" style={{ fontWeight:400, width: "15%", color:"white", borderRadius: 4, padding: 10 }} onClick={handleApplyCoupon}>
           Apply Coupon
         </Button>
         {appliedCoupon && <span style={{ color: "#0a0", fontWeight: 600, marginLeft: 8 }}>Coupon Applied!</span>}
       </div>
       {/* Cart Total Box */}
-      <div style={{ maxWidth: 350, marginLeft: "auto", background: "#fafafa", borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: 24 }}>
+      <div style={{ maxWidth: 350, marginLeft: "auto", borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: 24, border: "1px solid rgba(0, 0, 0, 0.5)" }}>
         <h3 style={{ fontWeight: 700, fontSize: 20, marginBottom: 18 }}>Cart Total</h3>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, borderBottom : "1px solid rgba(0, 0, 0, 0.5)", padding:4 }}>
           <span>Subtotal</span>
@@ -159,7 +132,7 @@ export default function CartPage() {
           <span>Total</span>
           <span>${discountedTotal.toFixed(2)}</span>
         </div>
-        <Button paddingX="8" background="#DB4444" style={{ width: "100%", fontWeight: 700, fontSize: 17 }} onClick={() => alert("Proceeding to checkout...")}>
+        <Button paddingX="8" background="#DB4444" style={{ width: "100%", fontSize: 17 }} onClick={() => alert("Proceeding to checkout...")}>
           Proceed to Checkout
         </Button>
       </div>

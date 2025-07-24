@@ -1,7 +1,7 @@
 "use client"
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import ProductCard from "./ProductCard";
-import { CartContext } from "@/app/layout";
+import { useCart } from "@/context/CartContext";
 import Button from "@/components/Button/Button";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -148,7 +148,7 @@ const cardVariants = {
 export default function Products({ products }: ProductsProps) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const { addToCart } = useContext(CartContext);
+  const { addToCart } = useCart();
 
   const usedProducts = products && products.length > 0 ? products : defaultProducts;
   const visibleProducts = showAll || usedProducts.length <= 4 ? usedProducts : usedProducts.slice(0, 4);
@@ -170,7 +170,20 @@ export default function Products({ products }: ProductsProps) {
         >
           {visibleProducts.map((product) => (
             <motion.div key={product.id} variants={cardVariants}>
-              <ProductCard product={product} hovered={hovered} setHovered={setHovered} onAddToCart={addToCart} />
+              <ProductCard
+                product={product}
+                hovered={hovered}
+                setHovered={setHovered}
+                onAddToCart={() =>
+                  addToCart({
+                    id: product.id,
+                    title: product.title,
+                    image: product.image,
+                    price: product.price,
+                    quantity: 1,
+                  })
+                }
+              />
             </motion.div>
           ))}
         </motion.div>

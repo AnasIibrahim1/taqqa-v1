@@ -2,12 +2,14 @@
 import React, { useState, useEffect } from "react";
 import SearchBar from "@/components/SearchBar/SearchBar";
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 const headerHeight = "120px";
 const topBarHeight = "40px";
 const lowerBarHeight = "80px";
 
-export default function Header({ cartCount = 0 }: { cartCount?: number }) {
+export default function Header() {
+  const { cartCount } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
