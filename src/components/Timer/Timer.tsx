@@ -1,0 +1,62 @@
+"use client"
+import React, { useEffect, useState } from "react";
+
+interface TimerProps {
+  days: number;
+}
+
+function getTimeLeft(targetDate: Date) {
+  const now = new Date();
+  const diff = targetDate.getTime() - now.getTime();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { days, hours, minutes, seconds };
+}
+
+const Timer: React.FC<TimerProps> = ({ days }) => {
+  const [timeLeft, setTimeLeft] = useState(() => {
+    const target = new Date();
+    target.setDate(target.getDate() + days);
+    return getTimeLeft(target);
+  });
+
+  useEffect(() => {
+    const target = new Date();
+    target.setDate(target.getDate() + days);
+    const interval = setInterval(() => {
+      setTimeLeft(getTimeLeft(target));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [days]);
+
+  return (
+    <div className="flex gap-2 text-center">
+      <div>
+      <div className="text-xs">Days</div>
+        <div className="text-2xl font-bold">{timeLeft.days}</div>
+      </div>
+      <span className="text-2xl font-bold">:</span>
+      <div>
+        <div className="text-xs">Hours</div>
+        <div className="text-2xl font-bold">{timeLeft.hours}</div>
+      </div>
+      <span className="text-2xl font-bold">:</span>
+      <div>
+      <div className="text-xs">Mins</div>
+        <div className="text-2xl font-bold">{timeLeft.minutes}</div>
+      </div>
+      <span className="text-2xl font-bold">:</span>
+      <div>
+      <div className="text-xs">Secs</div>
+        <div className="text-2xl font-bold">{timeLeft.seconds}</div>
+      </div>
+    </div>
+  );
+};
+
+export default Timer;

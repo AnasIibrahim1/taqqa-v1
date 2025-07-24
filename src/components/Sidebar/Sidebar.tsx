@@ -66,7 +66,7 @@ export default function Sidebar() {
 
   // Sidebar for large screens (كلمات فقط)
   const sidebarContent = (
-    <nav className="p-6">
+    <nav className="pt-6">
       <ul className="space-y-2">
         {categories.map((cat) => (
           <li key={cat.name}>
