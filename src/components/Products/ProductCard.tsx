@@ -81,7 +81,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           <svg width="18" height="18" fill="none" stroke="#DB4444" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
         </span>
       {/* Image & Overlay */}
-      <div style={{position: "relative",  width: "100%", height: 220, overflow: "hidden", margin: "0 auto" }}>
+      <div style={{position: "relative",  width: "100%", height: 220, overflow: "hidden", margin: "0 auto", backgroundColor: "#F5F5F5" }}>
         
         <img
           src={product.image}
@@ -121,7 +121,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
             fontWeight: 600,
             fontSize: 16,
             padding: "12px 0",
-            borderRadius: "0 0 16px 16px",
+            borderRadius: "0",
             cursor: "pointer",
             opacity: hovered === product.id ? 1 : 0,
             transition: "all 0.35s cubic-bezier(.4,0,.2,1)",
@@ -143,7 +143,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           <Stars />
-          <span style={{ color: "#888", fontSize: 14 }}>({product.reviews})</span>
+          <span style={{ color: "#888", fontSize: 14, fontWeight: 600 }}>({product.reviews})</span>
         </div>
       </div>
     </div>

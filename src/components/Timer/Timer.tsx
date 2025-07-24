@@ -35,24 +35,24 @@ const Timer: React.FC<TimerProps> = ({ days }) => {
   }, [days]);
 
   return (
-    <div className="flex gap-2 text-center">
+    <div className="flex gap-2 text-center items-end">
       <div>
-      <div className="text-xs">Days</div>
+      <div className="text-xs font-semibold">Days</div>
         <div className="text-2xl font-bold">{timeLeft.days}</div>
       </div>
-      <span className="text-2xl font-bold">:</span>
+      <span className="text-2xl font-bold mb-0.5">:</span>
       <div>
-        <div className="text-xs">Hours</div>
+        <div className="text-xs font-semibold">Hours</div>
         <div className="text-2xl font-bold">{timeLeft.hours}</div>
       </div>
-      <span className="text-2xl font-bold">:</span>
+      <span className="text-2xl font-bold mb-0.5">:</span>
       <div>
-      <div className="text-xs">Mins</div>
+      <div className="text-xs font-semibold">Mins</div>
         <div className="text-2xl font-bold">{timeLeft.minutes}</div>
       </div>
-      <span className="text-2xl font-bold">:</span>
+      <span className="text-2xl font-bold mb-0.5">:</span>
       <div>
-      <div className="text-xs">Secs</div>
+      <div className="text-xs font-semibold">Secs</div>
         <div className="text-2xl font-bold">{timeLeft.seconds}</div>
       </div>
     </div>

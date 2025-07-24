@@ -47,12 +47,12 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
         >
           <span style={{ color: "#fff", pointerEvents: "auto", textAlign: "center", fontSize: "0.95rem" }}>
             Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
-            <a
+            <Link
               href="/"
               style={{ color: "#fff", fontWeight: "normal", textDecoration: "underline", marginLeft: "10px" }}
             >
               Shop Now
-            </a>
+            </Link>
           </span>
         </div>
         {/* Language Dropdown Justified End */}
@@ -125,10 +125,10 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
               transition: "all 0.2s",
             }}
           >
-            <a href="/">Home</a>
-            <a href="/contact">Contact</a>
-            <a href="/about">About</a>
-            <a href="/signup">Sign Up</a>
+            <Link href="/">Home</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/about">About</Link>
+            <Link href="/signup">Sign Up</Link>
           </nav>
           {/* Right: SearchBar and Icons */}
           <div style={{ display: "flex", alignItems: "center", gap: "24px", marginLeft: "auto" }}>
@@ -137,7 +137,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
             </div>
             {/* Love Icon with badge */}
             <div style={{ position: "relative", marginLeft: 24 }}>
-              <span style={{ fontSize: 24, cursor: "pointer" }}>🤍</span>
+              <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
               <span
                 style={{
                   position: "absolute",
@@ -156,7 +156,9 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
             {/* Cart Icon with badge */}
             <Link href="/cart">
             <div style={{ position: "relative", marginLeft: 16 }}>
-              <span style={{ fontSize: 24, cursor: "pointer" }}>🛒</span>
+              <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
               <span
                 style={{
                   position: "absolute",
@@ -200,17 +202,17 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           {menuOpen && (
             <>
               <nav style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "center", transition: "all 0.5s", }}>
-                <a href="/">Home</a>
-                <a href="/contact">Contact</a>
-                <a href="/about">About</a>
-                <a href="/signup">Sign Up</a>
+                <Link href="/">Home</Link>
+                <Link href="/contact">Contact</Link>
+                <Link href="/about">About</Link>
+                <Link href="/signup">Sign Up</Link>
               </nav>
               <div style={{ margin: "12px 0", transition: "all 0.5s" }}>
                 <SearchBar />
               </div>
               <div style={{ display: "flex", justifyContent: "center", gap: 24, transition: "all 0.5s" }}>
                 <div style={{ position: "relative" }}>
-                  <span style={{ fontSize: 24, cursor: "pointer" }}>🤍</span>
+                <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
                   <span
                     style={{
                       position: "absolute",
@@ -227,7 +229,9 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
                   </span>
                 </div>
                 <div style={{ position: "relative" }}>
-                  <span style={{ fontSize: 24, cursor: "pointer" }}>🛒</span>
+                <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
                   <span
                     style={{
                       position: "absolute",
