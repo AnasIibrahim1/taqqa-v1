@@ -8,11 +8,15 @@ interface InputProps {
   type?: string;
   border?: string;
   width?: string;
+  borderBottom?: string;
+  style?: React.CSSProperties;
+  isValid?: boolean;
 }
 
-export default function Input({ placeholder, value, onChange, icon, width, border, type = "text" }: InputProps) {
+export default function Input({ placeholder, value, onChange, icon, width, border, borderBottom, style, isValid, type = "text" }: InputProps) {
   const [internalValue, setInternalValue] = useState(value || "");
-  const showIcon = (value !== undefined ? value : internalValue).length > 0;
+  const currentValue = value !== undefined ? value : internalValue;
+  const showIcon = currentValue.length > 0 && (isValid === undefined || isValid);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInternalValue(e.target.value);
@@ -30,10 +34,12 @@ export default function Input({ placeholder, value, onChange, icon, width, borde
           padding: "8px 12px",
           borderRadius: 4,
           border: border,
+          borderBottom: borderBottom, 
           minWidth: 0,
           width: "100%",
           boxSizing: "border-box",
           paddingRight: showIcon ? 32 : 12,
+          ...style
         }}
       />
       {showIcon && (

@@ -7,6 +7,7 @@ import Products, { Product } from "@/components/Products/Products";
 import Stars from "@/components/Products/Stars";
 import { products } from "@/data/products";
 import Titles from "@/components/Titles/Titles";
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 const sizes = ["XS", "S", "M", "L", "XL"];
 
@@ -19,13 +20,14 @@ export default function ProductDetailsPage() {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
 
-  // For demo, use one image only, or add more images if available
   const images = product.subImages && product.subImages.length > 0 ? product.subImages : [product.image];
 
   return (
     <>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 32, margin: "40px auto", width: "100%" }}>
-      {/* Gallery */}
+          <Breadcrumb customNames={{
+        [`/product/${id}`]: product.title
+      }} />
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 32, margin: "80px auto", width: "100%", justifyContent: "space-between" }}>
       <div style={{ display: "flex", flexDirection: "row", gap: 24, flex: 1, width: "50%" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12,  }}>
           {images.map((img, idx) => (
@@ -42,7 +44,6 @@ export default function ProductDetailsPage() {
           <img src={mainImage} alt={product.title} style={{ width: "100%", height: "100%", background: "#eee", objectFit: "contain" }} />
         </div>
       </div>
-      {/* Info */}
       <div style={{ flex: 1, minWidth: 320, display: "flex", flexDirection: "column", gap: 18, width: "50%" }}>
         <h2 style={{ fontSize: 28, fontWeight: 700 }}>{product.title}</h2>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -56,7 +57,6 @@ export default function ProductDetailsPage() {
           PlayStation 5 Controller Skin High quality vinyl with air channel adhesive for easy bubble free install & mess free removal. Pressure sensitive.
         </div>
         <hr style={{ width: "60%", border: "1px solid #eee" }}/>
-        {/* Colors */}
         {product.colors && product.colors.length > 0 && (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontWeight: 500 }}>Colours:</span>
@@ -78,7 +78,6 @@ export default function ProductDetailsPage() {
             ))}
           </div>
         )}
-        {/* Sizes */}
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ fontWeight: 500 }}>Size:</span>
           {sizes.map((size) => (
@@ -100,7 +99,6 @@ export default function ProductDetailsPage() {
             </button>
           ))}
         </div>
-        {/* Quantity & Buy */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
           <button onClick={() => setQuantity((q) => Math.max(1, q - 1))} style={{ padding: "4px 10px", fontSize: 18, borderRadius: 6, border: "1px solid #ccc", background: "#fff", cursor: "pointer" }}>-</button>
           <span style={{ fontSize: 18, fontWeight: 600 }}>{quantity}</span>
@@ -122,8 +120,7 @@ export default function ProductDetailsPage() {
           <button style={{ marginLeft: 10, background: "#fff", border: "1px solid #ccc", borderRadius: 6, padding: 10, cursor: "pointer" }}>
             <svg width="22" height="22" fill="none" stroke="black" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
           </button>
-        </div>
-        {/* Delivery info */}
+        </div>    
         <div style={{ borderRadius: 10, marginTop: 18, display: "flex", flexDirection: "column", border: "1px solid #000", width: "fit-content" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "20px", borderBottom: "1px solid #000" }}>
             <svg width="22" height="22" fill="none" stroke="#222" strokeWidth="2" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>

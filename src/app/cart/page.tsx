@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
 import { useCart } from "@/context/CartContext";
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity } = useCart();
@@ -31,9 +32,10 @@ export default function CartPage() {
 
   return (
     <div style={{ width: "100%", margin: "40px auto" }}>
-      {/* Cart Table as Cards */}
+      <Breadcrumb customNames={{
+        "/cart": "Shopping Cart"
+      }} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 24 }}>
-        {/* Header Row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f5f5f5', borderRadius: 8, padding: '12px 16px', fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
           <div style={{ flex: 2 }}>Product</div>
           <div style={{ flex: 1, }}>Price</div>
@@ -44,7 +46,6 @@ export default function CartPage() {
           <div key={item.id} style={{ display: 'flex', flex:1, alignItems: 'center', justifyContent: 'space-between', background: '#fff', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.08)', padding: 16, gap: 16, position: 'relative' }}>
             <div style={{ display: 'flex', alignItems: 'center', flex: 2, position: 'relative' }}>
               <img src={item.image} alt={item.title} style={{ width: 60, height: 60, borderRadius: 8, objectFit: 'cover' }} />
-              {/* Remove X icon */}
               <span
                 onClick={() => removeFromCart(item.id)}
                 style={{
@@ -93,7 +94,6 @@ export default function CartPage() {
           </div>
         ))}
       </div>
-      {/* Actions */}
       <div style={{ display: "flex",justifyContent: 'space-between', gap: 16, marginBottom: 32 }}>
 
         <Button paddingX="6" background="transparent" style={{ fontWeight: 600, width: "15%", color:"black", border: "1px solid rgba(0, 0, 0, 0.5)", borderRadius: 4, padding: 10 }}  onClick={() => router.push("/")}>
@@ -103,7 +103,6 @@ export default function CartPage() {
           Update Cart
         </Button>
       </div>
-      {/* Coupon */}
       <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 32 }}>
         <input
           type="text"
@@ -116,8 +115,7 @@ export default function CartPage() {
           Apply Coupon
         </Button>
         {appliedCoupon && <span style={{ color: "#0a0", fontWeight: 600, marginLeft: 8 }}>Coupon Applied!</span>}
-      </div>
-      {/* Cart Total Box */}
+      </div>    
       <div style={{ maxWidth: 350, marginLeft: "auto", borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: 24, border: "1px solid rgba(0, 0, 0, 0.5)" }}>
         <h3 style={{ fontWeight: 700, fontSize: 20, marginBottom: 18 }}>Cart Total</h3>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, borderBottom : "1px solid rgba(0, 0, 0, 0.5)", padding:4 }}>
