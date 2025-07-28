@@ -32,8 +32,9 @@ export default function Breadcrumb({ customNames = {} }: BreadcrumbProps) {
 
   return (
     <div style={{
-      padding: "16px 0",
-      marginBottom: "24px"
+      height: "100px",
+      display: "flex",
+      alignItems: "center",
     }}>
       <div style={{
         display: "flex",

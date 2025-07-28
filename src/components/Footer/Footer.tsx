@@ -24,7 +24,7 @@ export default function Footer() {
           <span>Subscribe</span>
           <span>Get 10% off your first order</span>
           <form style={{ display: "flex", gap: 8, marginTop: 8 }}>
-            <Input border="1px solid white" width="80%" icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 1.5L8.25 9.75" stroke="#DB4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M16.5 1.5L11.25 16.5L8.25 9.75L1.5 6.75L16.5 1.5Z" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} placeholder="Enter your email" type="email" />
+            <Input border="1px solid white" borderBottom="1px solid white" width="80%" icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 1.5L8.25 9.75" stroke="#DB4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M16.5 1.5L11.25 16.5L8.25 9.75L1.5 6.75L16.5 1.5Z" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} placeholder="Enter your email" type="email" />
           </form>
         </div>
         {/* Column 2: Support */}

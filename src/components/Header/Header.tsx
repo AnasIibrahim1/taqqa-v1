@@ -108,7 +108,9 @@ export default function Header() {
         }}
       >
         {/* Logo */}
-        <div style={{ fontWeight: "bold", fontSize: "1.7rem", flex: "0 0 auto" }}>LOGO</div>
+        <div style={{ fontWeight: "bold", fontSize: "1.7rem", flex: "0 0 auto" }}>
+          <img src="/images/taqa.png" alt="logo" style={{width: "100px", height: "100px"}} />
+        </div>
         {/* Hamburger for mobile */}
         <button
           onClick={() => setMenuOpen((v) => !v)}

@@ -23,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <CartProvider>
           <Header />
           <div style={{
-            minHeight: window.location.pathname === '/sign' ? "" : "calc(100vh - 180px)", display: "flex", flexDirection: "column", maxWidth: window.location.pathname === '/sign' ? "100%" : 1400, margin: "0 auto", padding: window.location.pathname === '/sign' ? "0" : "0 2rem"
+            minHeight: window.location.pathname === '/sign' || window.location.pathname === '/about' ? "100vh" : "calc(100vh - 180px)", display: "flex", flexDirection: "column", maxWidth: window.location.pathname === '/sign' || window.location.pathname === '/about' ? "100%" : 1400, margin: "0 auto", padding: window.location.pathname === '/sign' || window.location.pathname === '/about' ? "0" : "0 2rem"
           }}>
             {showLoader && <Loader visible={loading} />}
             {children}

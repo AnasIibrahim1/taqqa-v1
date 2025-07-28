@@ -6,15 +6,16 @@ import { AnimatePresence, motion } from "framer-motion";
 interface PaginationProps {
   pageSize: number;
   children: ReactNode[];
+  showArrows?: boolean;
 }
 
 const getResponsivePageSize = (base: number) => {
   if (typeof window === "undefined") return base - 1;
   const w = window.innerWidth;
   let size = base;
-  if (w >= 1200) size = base;
-  else if (w >= 950) size = base-1;
-  else if (w >= 750) size = base-2;
+  if (w >= 1450) size = base;
+  else if (w >= 1250) size = base-1;
+  else if (w >= 760) size = base-2;
   else if (w >= 550) size = base-3;
   else size = base-4;
   return Math.max(1, size - 1);
@@ -88,6 +89,27 @@ className="p-2 rounded border bg-white text-black hover:bg-red-500 hover:text-wh
           <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
+      
+      {/* Pagination Dots */}
+      {totalPages > 1 && (
+        <div className="flex justify-center mt-4 gap-2">
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                setDirection(i > page ? 1 : -1);
+                setPage(i);
+              }}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                i === page 
+                  ? 'bg-[#DB4444] scale-110' 
+                  : 'bg-gray-300 hover:bg-gray-400'
+              }`}
+              aria-label={`Go to page ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

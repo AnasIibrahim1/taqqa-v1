@@ -132,7 +132,7 @@ const boxList = [
       <Timer days={3} />
     </div>
       <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-        <Products />
+        <Products showViewAllButton={true}/>
       </div>
     <hr style={{width:"100%", border:"1px solid #eee", margin:"20px 0"}} />
     </div>
@@ -153,7 +153,7 @@ const boxList = [
 
     {/* Best Selling Products */}
     <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title="This Month" />
+<Titles title="This Month" buttonText="View All" buttonLink="/shop" buttonColor="rgba(219, 68, 68, 1)" buttonTextColor="white" buttonBorder="none" buttonRadius="0px" />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Best Selling Products</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
       <Products />
@@ -172,7 +172,7 @@ const boxList = [
 <Titles title="Our Products" />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Explore Our Products</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-      <Products />
+      <Products showViewAllButton={true} />
     </div>
     </div>
 

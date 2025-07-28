@@ -27,7 +27,7 @@ export default function ProductDetailsPage() {
           <Breadcrumb customNames={{
         [`/product/${id}`]: product.title
       }} />
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 32, margin: "80px auto", width: "100%", justifyContent: "space-between" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 32, margin: "80px auto", width: "100%", justifyContent: "space-around" }}>
       <div style={{ display: "flex", flexDirection: "row", gap: 24, flex: 1, width: "50%" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12,  }}>
           {images.map((img, idx) => (

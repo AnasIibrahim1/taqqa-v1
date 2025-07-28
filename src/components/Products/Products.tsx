@@ -19,6 +19,7 @@ export interface Product {
 
 interface ProductsProps {
   products?: Product[];
+  showViewAllButton?: boolean;
 }
 
 const gridVariants = {
@@ -33,7 +34,7 @@ const cardVariants = {
   exit: { opacity: 0, y: -40, scale: 0.95, transition: { duration: 0.3 } },
 };
 
-export default function Products({ products }: ProductsProps) {
+export default function Products({ products, showViewAllButton = false }: ProductsProps) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
   const { addToCart } = useCart();
@@ -77,7 +78,7 @@ export default function Products({ products }: ProductsProps) {
         </motion.div>
       </AnimatePresence>
       {/* View all products button */}
-      {!showAll && usedProducts.length > 4 && (
+      {!showAll && usedProducts.length > 4 && showViewAllButton && (
         <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
           <Button radius="2px" paddingX="8" background="#DB4444" style={{ padding: "12px 36px", fontWeight: 600, fontSize: 17 }} onClick={() => setShowAll(true)}>
             View all products
