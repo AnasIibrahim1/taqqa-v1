@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 import Products, { Product } from "@/components/Products/Products";
 import Stars from "@/components/Products/Stars";
 import { products } from "@/data/products";
@@ -14,6 +15,7 @@ const sizes = ["XS", "S", "M", "L", "XL"];
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const product = products.find((p) => p.id === Number(id)) || products[0];
   const [mainImage, setMainImage] = useState(product.image);
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
@@ -117,8 +119,31 @@ export default function ProductDetailsPage() {
           >
             Buy Now
           </button>
-          <button style={{ marginLeft: 10, background: "#fff", border: "1px solid #ccc", borderRadius: 6, padding: 10, cursor: "pointer" }}>
-            <svg width="22" height="22" fill="none" stroke="black" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
+          <button 
+            style={{ marginLeft: 10, background: "#fff", border: "1px solid #ccc", borderRadius: 6, padding: 10, cursor: "pointer" }}
+            onClick={() => {
+              if (isInWishlist(product.id)) {
+                removeFromWishlist(product.id);
+              } else {
+                addToWishlist({
+                  id: product.id,
+                  title: product.title,
+                  image: mainImage,
+                  price: product.price,
+                });
+              }
+            }}
+          >
+            <svg 
+              width="22" 
+              height="22" 
+              fill={isInWishlist(product.id) ? "#DB4444" : "none"} 
+              stroke="#DB4444" 
+              strokeWidth="2" 
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/>
+            </svg>
           </button>
         </div>    
         <div style={{ borderRadius: 10, marginTop: 18, display: "flex", flexDirection: "column", border: "1px solid #000", width: "fit-content" }}>

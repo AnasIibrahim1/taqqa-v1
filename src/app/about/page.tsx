@@ -181,8 +181,8 @@ export default function AboutPage() {
           <Pagination showArrows={false} pageSize={4}>
             {team.map((member, index) => (
               <div key={index} className="text-center">
-                <div className=" bg-gray-200" style={{ width: "370px", height: "430px"}}>
-                  <img src={member.image} alt={member.name} className="mx-auto overflow-hidden" style={{ width: "350px", height: "100%"}} />
+                <div className=" bg-gray-200 flex justify-end items-end" style={{ width: "370px", height: "430px"}}>
+                  <img src={member.image} alt={member.name} className="mx-auto overflow-hidden" style={{ width: "200px", height: "auto", objectFit: "cover"}} />
                 </div>
                 <h3 className=" font-semibold text-gray-900 mb-2 mt-5" style={{fontSize: "32px", textAlign: "left"}}>{member.name}</h3>
                 <p className="text-gray-600 mb-4" style={{textAlign: "left"}}>{member.position}</p>

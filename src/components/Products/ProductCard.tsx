@@ -2,6 +2,7 @@
 "use client"
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useWishlist } from "@/context/WishlistContext";
 
 interface Product {
   id: number;
@@ -34,6 +35,7 @@ function Stars({ count = 5 }: { count?: number }) {
 export default function ProductCard({ product, hovered, setHovered, onAddToCart }: ProductCardProps) {
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
   const router = useRouter();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   
   return (
     <div
@@ -85,9 +87,32 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           justifyContent: "center",
           boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
           zIndex: 2,
+          cursor: "pointer",
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (isInWishlist(product.id)) {
+            removeFromWishlist(product.id);
+          } else {
+            addToWishlist({
+              id: product.id,
+              title: product.title,
+              image: product.image,
+              price: product.price,
+            });
+          }
         }}
       >
-        <svg width="18" height="18" fill="none" stroke="#DB4444" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
+        <svg 
+          width="18" 
+          height="18" 
+          fill={isInWishlist(product.id) ? "#DB4444" : "none"} 
+          stroke="#DB4444" 
+          strokeWidth="2" 
+          viewBox="0 0 24 24"
+        >
+          <path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/>
+        </svg>
       </span>
       {/* Image & Overlay */}
       <div style={{position: "relative",  width: "100%", height: 220, overflow: "hidden", margin: "0 auto", backgroundColor: "#F5F5F5" }}>

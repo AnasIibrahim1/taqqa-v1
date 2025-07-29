@@ -52,12 +52,6 @@ export default function Titles({ title, buttonText, buttonLink, buttonContent, b
             width: '150px',
             height: '40px',
           }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(185, 58, 58, 1)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(219, 68, 68, 1)';
-          }}
           >
             {buttonContent || buttonText}
           </button>

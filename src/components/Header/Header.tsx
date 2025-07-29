@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import SearchBar from "@/components/SearchBar/SearchBar";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 import Image from "next/image";
 
 const headerHeight = "120px";
@@ -11,6 +12,7 @@ const lowerBarHeight = "80px";
 
 export default function Header() {
   const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false); // This should be connected to your auth system
@@ -159,23 +161,29 @@ export default function Header() {
               <SearchBar />
             </div>
             {/* Love Icon with badge */}
-            <div style={{ position: "relative", marginLeft: 24 }}>
-              <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
-              <span
-                style={{
-                  position: "absolute",
-                  top: -8,
-                  right: -8,
-                  background: "#DB4444",
-                  color: "#fff",
-                  borderRadius: "50%",
-                  padding: "2px 7px",
-                  fontSize: 12,
-                }}
-              >
-                2
-              </span>
-            </div>
+            <Link href="/wishlist">
+              <div style={{ position: "relative", marginLeft: 24 }}>
+                <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
+                <span
+                  style={{
+                    position: "absolute",
+                    top: -8,
+                    right: -8,
+                    background: "#DB4444",
+                    color: "#fff",
+                    borderRadius: "50%",
+                    padding: "2px 7px",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    minWidth: 18,
+                    textAlign: "center",
+                    zIndex: 5,
+                  }}
+                >
+                  {wishlistCount}
+                </span>
+              </div>
+            </Link>
             {/* Cart Icon with badge */}
             <Link href="/cart">
             <div style={{ position: "relative", marginLeft: 16 }}>
@@ -399,23 +407,28 @@ export default function Header() {
                 <SearchBar />
               </div>
               <div style={{ display: "flex", justifyContent: "center", gap: 24, transition: "all 0.5s" }}>
-                <div style={{ position: "relative" }}>
-                <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: -8,
-                      right: -8,
-                      background: "#DB4444",
-                      color: "#fff",
-                      borderRadius: "50%",
-                      padding: "2px 7px",
-                      fontSize: 12,
-                    }}
-                  >
-                    2
-                  </span>
-                </div>
+                <Link href="/wishlist">
+                  <div style={{ position: "relative" }}>
+                    <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: -8,
+                        right: -8,
+                        background: "#DB4444",
+                        color: "#fff",
+                        borderRadius: "50%",
+                        padding: "2px 7px",
+                        fontSize: 12,
+                        fontWeight: 700,
+                        minWidth: 18,
+                        textAlign: "center",
+                      }}
+                    >
+                      {wishlistCount}
+                    </span>
+                  </div>
+                </Link>
                 <div style={{ position: "relative" }}>
                 <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
                 <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>

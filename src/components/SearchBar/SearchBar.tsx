@@ -2,7 +2,7 @@ import React from "react";
 
 export default function SearchBar() {
   return (
-    <div style={{ display: "flex", alignItems: "center", border: "1px solid #ccc", padding: "4px 12px", background: "#fff", minWidth: "300px", backgroundColor: "rgba(245, 245, 245, 1)" }}>
+    <div style={{ display: "flex", alignItems: "center", padding: "4px 12px", background: "#fff", minWidth: "300px", backgroundColor: "rgba(245, 245, 245, 1)" }}>
 
       <input
         type="text"
