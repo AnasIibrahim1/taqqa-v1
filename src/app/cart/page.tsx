@@ -130,7 +130,7 @@ export default function CartPage() {
           <span>Total</span>
           <span>${discountedTotal.toFixed(2)}</span>
         </div>
-        <Button paddingX="8" background="#DB4444" style={{ width: "100%", fontSize: 17 }} onClick={() => alert("Proceeding to checkout...")}>
+        <Button paddingX="8" background="#DB4444" style={{ width: "100%", fontSize: 17 }} onClick={() => router.push("/checkout")}>
           Proceed to Checkout
         </Button>
       </div>
