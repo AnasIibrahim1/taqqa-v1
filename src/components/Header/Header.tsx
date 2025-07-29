@@ -6,12 +6,17 @@ import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useUser } from "@/context/UserContext";
 import Image from "next/image";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 const headerHeight = "120px";
 const topBarHeight = "40px";
 const lowerBarHeight = "80px";
 
+
 export default function Header() {
+  const { t } = useTranslation();
+  const { currentLanguage, changeLanguage } = useLanguage();
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
   const { user, isLoggedIn, logout } = useUser();
@@ -67,16 +72,15 @@ export default function Header() {
           }}
         >
           <span style={{ color: "#fff", pointerEvents: "auto", textAlign: "center", fontSize: "0.95rem" }}>
-            Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
+            {t("header.sale")}
             <Link
               href="/"
               style={{ color: "#fff", fontWeight: "normal", textDecoration: "underline", marginLeft: "10px" }}
             >
-              Shop Now
+              {t("header.shopNow")}
             </Link>
           </span>
         </div>
-        {/* Language Dropdown Justified End */}
         <div
           style={{
             color: "#fff",
@@ -87,7 +91,11 @@ export default function Header() {
             zIndex: 1,
           }}
         >
-          <select style={{ marginLeft: 4 }}>
+    <select 
+            style={{ marginLeft: 4 }} 
+            value={currentLanguage}
+            onChange={(e) => changeLanguage(e.target.value)}
+          >
             <option value="en" style={{color: "#000"}}>English</option>
             <option value="ar" style={{color: "#000"}}>Arabic</option>
           </select>
@@ -141,32 +149,41 @@ export default function Header() {
             className="header-desktop-nav"
             style={{
               position: "absolute",
-              left: "50%",
-              transform: "translateX(-100%)",
+              left: currentLanguage === 'ar' ? "auto" : "50%", 
+              right: currentLanguage === 'ar' ? "50%" : "auto",
+              transform: currentLanguage === 'ar' ? "translateX(100%)" : "translateX(-100%)",
               display: "flex",
               gap: "2rem",
               transition: "all 0.2s",
             }}
           >
-            <Link href="/">Home</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/about">About</Link>
-            {!isLoggedIn && <Link href="/sign">Sign Up</Link>}
+            <Link href="/">{t("header.home")}</Link>
+            <Link href="/contact">{t("header.contact")}</Link>
+            <Link href="/about">{t("header.about")}</Link>
+            {!isLoggedIn && <Link href="/sign">{t("header.signUp")}</Link>}
           </nav>
-          {/* Right: SearchBar and Icons */}
-          <div style={{ display: "flex", alignItems: "center", gap: "24px", marginLeft: "auto" }}>
-            <div style={{ marginLeft: 24 }}>
+          {/* Icons Section - Position based on language */}
+          <div style={{ 
+            display: "flex", 
+            alignItems: "center", 
+            gap: "24px", 
+            marginLeft: currentLanguage === 'ar' ? "0" : "auto",
+            marginRight: currentLanguage === 'ar' ? "auto" : "0",
+            order: currentLanguage === 'ar' ? -1 : 1
+          }}>
+            <div style={{ marginLeft: currentLanguage === 'ar' ? 0 : 24, marginRight: currentLanguage === 'ar' ? 24 : 0 }}>
               <SearchBar />
             </div>
             {/* Love Icon with badge */}
             <Link href="/wishlist">
-              <div style={{ position: "relative", marginLeft: 24 }}>
+              <div style={{ position: "relative", marginLeft: currentLanguage === 'ar' ? 0 : 24, marginRight: currentLanguage === 'ar' ? 24 : 0 }}>
                 <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24" style={{cursor: "pointer"}}><path d="M12 21C12 21 4 13.5 4 8.5C4 5.5 6.5 3 9.5 3C11.04 3 12.5 4 13 5.09C13.5 4 14.96 3 16.5 3C19.5 3 22 5.5 22 8.5C22 13.5 12 21 12 21Z"/></svg>
                 <span
                   style={{
                     position: "absolute",
                     top: -8,
-                    right: -8,
+                    right: currentLanguage === 'ar' ? -8 : -8,
+                    left: currentLanguage === 'ar' ? -8 : "auto",
                     background: "#DB4444",
                     color: "#fff",
                     borderRadius: "50%",
@@ -184,7 +201,7 @@ export default function Header() {
             </Link>
             {/* Cart Icon with badge */}
             <Link href="/cart">
-            <div style={{ position: "relative", marginLeft: 16 }}>
+            <div style={{ position: "relative", marginLeft: currentLanguage === 'ar' ? 0 : 16, marginRight: currentLanguage === 'ar' ? 16 : 0 }}>
               <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
                 <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
               </svg>
@@ -192,7 +209,8 @@ export default function Header() {
                 style={{
                   position: "absolute",
                   top: -8,
-                  right: -8,
+                  right: currentLanguage === 'ar' ? -8 : -8,
+                  left: currentLanguage === 'ar' ? -8 : "auto",
                   background: "#DB4444",
                   color: "#fff",
                   borderRadius: "50%",
@@ -212,7 +230,7 @@ export default function Header() {
 
             {/* User Profile Dropdown */}
             {isLoggedIn && (
-              <div className="user-dropdown" style={{ position: "relative", marginLeft: 16 }}>
+              <div className="user-dropdown" style={{ position: "relative", marginLeft: currentLanguage === 'ar' ? 0 : 16, marginRight: currentLanguage === 'ar' ? 16 : 0 }}>
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   style={{
@@ -263,7 +281,8 @@ export default function Header() {
                   <div style={{
                     position: "absolute",
                     top: "100%",
-                    right: 0,
+                    right: currentLanguage === 'ar' ? "auto" : 0,
+                    left: currentLanguage === 'ar' ? 0 : "auto",
                     marginTop: "8px",
                     background: "rgba(0, 0, 0, 0.6)",
                     borderRadius: "16px",
@@ -289,7 +308,7 @@ export default function Header() {
                           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                           <circle cx="12" cy="7" r="4"/>
                         </svg>
-                        Manage My Account
+                        {t("header.manageAccount")}
                       </Link>
                       
                       <Link href="/orders" style={{
@@ -304,7 +323,7 @@ export default function Header() {
                         <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "12px" }}>
                           <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 1.946 2.944 3.42 3.42 0 0 1-1.946 2.944 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-1.946-2.944 3.42 3.42 0 0 1 1.946-2.944z"/>
                         </svg>
-                        My Orders
+                        {t("header.myOrders")}
                       </Link>
                       
                       <Link href="/cancellations" style={{
@@ -321,7 +340,7 @@ export default function Header() {
                           <line x1="12" y1="9" x2="12" y2="13"/>
                           <line x1="12" y1="17" x2="12.01" y2="17"/>
                         </svg>
-                        My Cancellations
+                        {t("header.myCancellations")}
                       </Link>
                       
                       <Link href="/reviews" style={{
@@ -336,7 +355,7 @@ export default function Header() {
                         <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "12px" }}>
                           <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 0 0 .95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 0 0-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 0 0-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 0 0-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 0 0 .951-.69l1.519-4.674z"/>
                         </svg>
-                        My Reviews
+                        {t("header.myReviews")}
                       </Link>
                     </div>
                     
@@ -364,7 +383,7 @@ export default function Header() {
                           <polyline points="16,17 21,12 16,7"/>
                           <line x1="21" y1="12" x2="9" y2="12"/>
                         </svg>
-                        Logout
+                        {t("header.logout")}
                       </button>
                     </div>
                   </div>
@@ -394,10 +413,10 @@ export default function Header() {
           {menuOpen && (
             <>
               <nav style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "center", transition: "all 0.5s", }}>
-                <Link href="/">Home</Link>
-                <Link href="/contact">Contact</Link>
-                <Link href="/about">About</Link>
-                {!isLoggedIn && <Link href="/sign">Sign Up</Link>}
+                <Link href="/">{t("header.home")}</Link>
+                <Link href="/contact">{t("header.contact")}</Link>
+                <Link href="/about">{t("header.about")}</Link>
+                {!isLoggedIn && <Link href="/sign">{t("header.signUp")}</Link>}
 
               </nav>
               <div style={{ margin: "12px 0", transition: "all 0.5s" }}>
@@ -498,7 +517,8 @@ export default function Header() {
                     <div style={{
                       position: "absolute",
                       top: "100%",
-                      right: 0,
+                      right: currentLanguage === 'ar' ? "auto" : 0,
+                      left: currentLanguage === 'ar' ? 0 : "auto",
                       marginTop: "8px",
 background: "rgba(0, 0, 0, 0.6)",
 borderRadius: "16px",
@@ -525,7 +545,7 @@ WebkitBackdropFilter: "blur(9.5px)",
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                         <circle cx="12" cy="7" r="4"/>
                       </svg>
-                          Manage My Account
+                          {t("header.manageAccount")}
                         </Link>
                         
                         <Link href="/orders" style={{
@@ -540,7 +560,7 @@ WebkitBackdropFilter: "blur(9.5px)",
                           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "10px" }}>
                             <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 1.946 2.944 3.42 3.42 0 0 1-1.946 2.944 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-1.946-2.944 3.42 3.42 0 0 1 1.946-2.944z"/>
                           </svg>
-                          My Orders
+                          {t("header.myOrders")}
                         </Link>
                         
                         <Link href="/cancellations" style={{
@@ -557,7 +577,7 @@ WebkitBackdropFilter: "blur(9.5px)",
                             <line x1="12" y1="9" x2="12" y2="13"/>
                             <line x1="12" y1="17" x2="12.01" y2="17"/>
                           </svg>
-                          My Cancellations
+                          {t("header.myCancellations")}
                         </Link>
                         
                         <Link href="/reviews" style={{
@@ -572,7 +592,7 @@ WebkitBackdropFilter: "blur(9.5px)",
                           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "10px" }}>
                             <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 0 0 .95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 0 0-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 0 0-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 0 0-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 0 0 .951-.69l1.519-4.674z"/>
                           </svg>
-                          My Reviews
+                          {t("header.myReviews")}
                         </Link>
                       </div>
                       
@@ -600,7 +620,7 @@ WebkitBackdropFilter: "blur(9.5px)",
                             <polyline points="16,17 21,12 16,7"/>
                             <line x1="21" y1="12" x2="9" y2="12"/>
                           </svg>
-                          Logout
+                          {t("header.logout")}
                         </button>
                       </div>
                     </div>
@@ -616,14 +636,14 @@ WebkitBackdropFilter: "blur(9.5px)",
       <style>{`
         @media (max-width: 1350px) {
           .header-desktop-nav {
-            position: static !important;
-            left: unset !important;
-            transform: unset !important;
-            justify-content: end !important;
+            position: ${currentLanguage === 'ar' ? "absolute" : "static"};
+            left: ${currentLanguage === 'ar' ? "0" : "unset !important"};
+            transform: ${currentLanguage === 'ar' ? "translateX(120%) !important" : "unset !important"};
+            justify-content: ${currentLanguage === 'ar' ? "end" : "start"};
             width: 100%;
           }
         }
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
           .header-desktop {
             display: none !important;
           }

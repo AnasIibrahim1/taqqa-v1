@@ -11,10 +11,15 @@ import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { ToastProvider } from "@/components/Toast/ToastContainer";
 import { UserProvider } from "@/context/UserContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { usePathname } from "next/navigation";
 import "@/utils/setupTestData";
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   const [showLoader, setShowLoader] = useState(true);
   const [loading, setLoading] = useState(true);
   const pathname = usePathname();
@@ -27,9 +32,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <CartProvider>
-          <WishlistProvider>
-            <UserProvider>
+        <LanguageProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <UserProvider>
               <ToastProvider>
                 <Header />
                 <div style={{
@@ -46,8 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <Footer />
               </ToastProvider>
             </UserProvider>
-          </WishlistProvider>
-        </CartProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

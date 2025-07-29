@@ -1,12 +1,16 @@
 import React from "react";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function SearchBar() {
+  const { t } = useTranslation();
+  const { currentLanguage, changeLanguage } = useLanguage();
   return (
     <div style={{ display: "flex", alignItems: "center", padding: "4px 12px", background: "#fff", minWidth: "300px", backgroundColor: "rgba(245, 245, 245, 1)" }}>
 
       <input
         type="text"
-        placeholder="What are you looking for?"
+        placeholder={t("common.searchPlaceholder")}
         style={{
           border: "none",
           outline: "none",
