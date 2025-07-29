@@ -3,10 +3,12 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
 import { useCart } from "@/context/CartContext";
+import { useToast } from "@/components/Toast/ToastContainer";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity } = useCart();
+  const { showToast } = useToast();
   const [coupon, setCoupon] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const router = useRouter();
@@ -47,7 +49,10 @@ export default function CartPage() {
             <div style={{ display: 'flex', alignItems: 'center', flex: 2, position: 'relative' }}>
               <img src={item.image} alt={item.title} style={{ width: 60, height: 60, borderRadius: 8, objectFit: 'cover' }} />
               <span
-                onClick={() => removeFromCart(item.id)}
+                onClick={() => {
+                  removeFromCart(item.id);
+                  showToast(`${item.title} removed from cart!`, "info");
+                }}
                 style={{
                   position: 'absolute',
                   top: 2,

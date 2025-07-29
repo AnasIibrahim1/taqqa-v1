@@ -1,10 +1,13 @@
 "use client"
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useUser } from "@/context/UserContext";
+import { useToast } from "@/components/Toast/ToastContainer";
+import { useRouter } from "next/navigation";
 
 // Mock user data to simulate database data
-const userData = {
+const defaultUserData = {
   firstName: "John",
   lastName: "Doe", 
   email: "john.doe@example.com",
@@ -36,16 +39,27 @@ const sidebarGroups = [
 ];
 
 export default function AccountPage() {
+  const { user, isLoggedIn, updateUser } = useUser();
+  const { showToast } = useToast();
+  const router = useRouter();
+
+  // Redirect if not logged in
+  useEffect(() => {
+    if (!isLoggedIn) {
+      router.push("/sign");
+    }
+  }, [isLoggedIn, router]);
+
   const [selectedSection, setSelectedSection] = useState<
     'profile' | 'address' | 'payment' | 'returns' | 'cancellations' | 'wishlist'
   >('profile');
 
   // Profile form state
   const [profileData, setProfileData] = useState({
-    firstName: userData.firstName,
-    lastName: userData.lastName,
-    email: userData.email,
-    address: userData.address,
+    firstName: user?.firstName || defaultUserData.firstName,
+    lastName: user?.lastName || defaultUserData.lastName,
+    email: user?.email || defaultUserData.email,
+    address: user?.address?.street || defaultUserData.address,
     currentPassword: "",
     newPassword: "",
     confirmPassword: ""
@@ -90,7 +104,7 @@ export default function AccountPage() {
     if (profileData.newPassword || profileData.confirmPassword || profileData.currentPassword) {
       if (!profileData.currentPassword) {
         newErrors.currentPassword = "Current password is required to change password";
-      } else if (profileData.currentPassword !== userData.currentPassword) {
+      } else if (profileData.currentPassword !== defaultUserData.currentPassword) {
         newErrors.currentPassword = "Current password is incorrect";
       }
       if (!profileData.newPassword) {
@@ -121,12 +135,19 @@ export default function AccountPage() {
     setSubmitMessage("");
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Update user data
+      updateUser({
+        firstName: profileData.firstName,
+        lastName: profileData.lastName,
+        email: profileData.email,
+        address: {
+          street: profileData.address,
+          city: "",
+          country: ""
+        }
+      });
       
-      // Here you would typically make an API call to update the user data
-      console.log("Updating profile with:", profileData);
-      
+      showToast("Profile updated successfully!", "success");
       setSubmitMessage("Profile updated successfully!");
       
       // Clear password fields after successful update
@@ -138,6 +159,7 @@ export default function AccountPage() {
       }));
 
     } catch (error) {
+      showToast("Error updating profile. Please try again.", "error");
       setSubmitMessage("Error updating profile. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -147,10 +169,10 @@ export default function AccountPage() {
   // Handle cancel
   const handleCancel = () => {
     setProfileData({
-      firstName: userData.firstName,
-      lastName: userData.lastName,
-      email: userData.email,
-      address: userData.address,
+      firstName: user?.firstName || defaultUserData.firstName,
+      lastName: user?.lastName || defaultUserData.lastName,
+      email: user?.email || defaultUserData.email,
+      address: user?.address?.street || defaultUserData.address,
       currentPassword: "",
       newPassword: "",
       confirmPassword: ""
@@ -329,7 +351,7 @@ export default function AccountPage() {
     <div className="flex flex-col w-full bg-white justify-start items-start">
       <div className="flex flex-row w-full justify-between items-center">     
         <Breadcrumb customNames={{'/account' : 'My Account'}}/>
-        <h1>Welcome!</h1>
+        <h1>Welcome, {user?.firstName || 'User'}!</h1>
       </div>
       <div className="flex flex-row w-full justify-between">
         {/* Sidebar */}

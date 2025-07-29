@@ -4,15 +4,31 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Button from "@/components/Button/Button";
 import Input from "@/components/Inputs/Input";
-import { div } from "framer-motion/client";
+import { useUser } from "@/context/UserContext";
+import { useToast } from "@/components/Toast/ToastContainer";
+import { useRouter } from "next/navigation";
 
 export default function SignPage() {
+  const { login, register, isLoggedIn, isLoading } = useUser();
+  const { showToast } = useToast();
+  const router = useRouter();
+  
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
+    phone: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (isLoggedIn) {
+      router.push("/");
+    }
+  }, [isLoggedIn, router]);
 
   useEffect(() => {
     const savedForm = localStorage.getItem("signForm");
@@ -34,12 +50,46 @@ export default function SignPage() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLogin) {
-      console.log("Login attempt:", { email: formData.email, password: formData.password });
-    } else {
-      console.log("Signup attempt:", formData);
+    setIsSubmitting(true);
+
+    try {
+      if (isLogin) {
+        // Login
+        const result = await login(formData.email, formData.password);
+        if (result.success) {
+          showToast(result.message, "success");
+          router.push("/");
+        } else {
+          showToast(result.message, "error");
+        }
+      } else {
+        // Register
+        if (!formData.firstName || !formData.email || !formData.password) {
+          showToast("Please fill in all required fields", "error");
+          return;
+        }
+        
+        const result = await register({
+          email: formData.email,
+          password: formData.password,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          phone: formData.phone,
+        });
+        
+        if (result.success) {
+          showToast(result.message, "success");
+          router.push("/");
+        } else {
+          showToast(result.message, "error");
+        }
+      }
+    } catch (error) {
+      showToast("An error occurred. Please try again.", "error");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -48,7 +98,7 @@ export default function SignPage() {
   };
 
   return (
-    <div className="min-h-screen flex w-full m-0 p-0">
+    <div className="min-h-screen mt-10 mb-10 flex w-full m-0 p-0">
       {/* Left Side - Image */}
       <div className="hidden lg:flex lg:w-1/2 relative">
         <Image
@@ -75,27 +125,42 @@ export default function SignPage() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             {!isLogin && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Name
-                </label>
-                <Input
-                  placeholder="Enter your name"
-                  value={formData.name}
-                  onChange={handleInputChange("name")}
-                  width="100%"
-                  borderBottom="1px solid #e5e7eb"
-                />
-              </div>
+              <>
+                <div>
+                  <Input
+                    placeholder="Enter your first name"
+                    value={formData.firstName}
+                    onChange={handleInputChange("firstName")}
+                    width="100%"
+                    borderBottom="1px solid #e5e7eb"
+                  />
+                </div>
+                <div>
+                  <Input
+                    placeholder="Enter your last name"
+                    value={formData.lastName}
+                    onChange={handleInputChange("lastName")}
+                    width="100%"
+                    borderBottom="1px solid #e5e7eb"
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    value={formData.phone}
+                    onChange={handleInputChange("phone")}
+                    width="100%"
+                    borderBottom="1px solid #e5e7eb"
+                  />
+                </div>
+              </>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                {isLogin ? "Email" : "Email or Phone"}
-              </label>
               <Input
                 type="email"
-                placeholder={isLogin ? "Enter your email" : "Enter your email or phone"}
+                placeholder={isLogin ? "Enter your email" : "Enter your email"}
                 value={formData.email}
                 onChange={handleInputChange("email")}
                 width="100%"
@@ -104,9 +169,6 @@ export default function SignPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Password
-              </label>
               <Input
                 type="password"
                 placeholder="Enter your password"
@@ -122,17 +184,17 @@ export default function SignPage() {
               {isLogin ? (
                 <div className="flex items-center justify-between cursor-pointer">
                   <Button
-                  paddingX="0"
-                  background="#DB4444"
-                  radius="4px" 
-                  style={{ width: "40%", padding: "12px" }}
-                  onClick={() => {}}
-                >
-                  Login
-                </Button>
-                                  <button
+                    paddingX="0"
+                    background={isSubmitting || isLoading ? "#ccc" : "#DB4444"}
+                    radius="4px" 
+                    style={{ width: "40%", padding: "12px" }}
+                  >
+                    {isSubmitting ? "Logging in..." : "Login"}
+                  </Button>
+                  <button
                     type="button"
-                    className="text-sm text-[#DB4444] hover:text-[#DB4443] cursor-pointer" style={{ width: "40%", textAlign: "right" }}
+                    className="text-sm text-[#DB4444] hover:text-[#DB4443] cursor-pointer" 
+                    style={{ width: "40%", textAlign: "right" }}
                     onClick={() => {}}
                   >
                     Forgot password?
@@ -141,12 +203,11 @@ export default function SignPage() {
               ) : (
                 <Button
                   paddingX="0"
-                  background="#DB4444"
+                  background={isSubmitting || isLoading ? "#ccc" : "#DB4444"}
                   radius="4px"
                   style={{ width: "100%", padding: "12px" }}
-                  onClick={() => {}}
                 >
-                  Create Account
+                  {isSubmitting ? "Creating Account..." : "Create Account"}
                 </Button>
               )}
 

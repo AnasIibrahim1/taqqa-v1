@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useWishlist } from "@/context/WishlistContext";
+import { useToast } from "@/components/Toast/ToastContainer";
 
 interface WishlistItem {
   id: number;
@@ -30,6 +31,7 @@ export default function WishlistCard({ item, onAddToCart }: WishlistCardProps) {
   const [hovered, setHovered] = useState(false);
   const router = useRouter();
   const { removeFromWishlist } = useWishlist();
+  const { showToast } = useToast();
   
   return (
     <div
@@ -65,6 +67,7 @@ export default function WishlistCard({ item, onAddToCart }: WishlistCardProps) {
         onClick={(e) => {
           e.stopPropagation();
           removeFromWishlist(item.id);
+          showToast(`${item.title} removed from wishlist!`, "info");
         }}
         title="Remove from wishlist"
       >
@@ -101,7 +104,10 @@ export default function WishlistCard({ item, onAddToCart }: WishlistCardProps) {
             transition: "all 0.35s cubic-bezier(.4,0,.2,1)",
             zIndex: 3,
           }}
-          onClick={onAddToCart}
+          onClick={() => {
+            onAddToCart();
+            showToast(`${item.title} added to cart!`, "success");
+          }}
         >
           Add to Cart
         </div>

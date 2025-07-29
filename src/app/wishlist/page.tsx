@@ -2,6 +2,7 @@
 "use client"
 import React from "react";
 import { useWishlist } from "@/context/WishlistContext";
+import { useToast } from "@/components/Toast/ToastContainer";
 import Pagination from "@/components/Pagination/Pagination";
 import WishlistCard from "@/components/Products/WishlistCard";
 import { useCart } from "@/context/CartContext";
@@ -19,6 +20,7 @@ const cardVariants = {
 export default function WishlistPage() {
   const { wishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const { showToast } = useToast();
 
   if (wishlist.length === 0) {
     return (

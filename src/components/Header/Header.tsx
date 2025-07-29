@@ -4,6 +4,7 @@ import SearchBar from "@/components/SearchBar/SearchBar";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { useUser } from "@/context/UserContext";
 import Image from "next/image";
 
 const headerHeight = "120px";
@@ -13,9 +14,9 @@ const lowerBarHeight = "80px";
 export default function Header() {
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
+  const { user, isLoggedIn, logout } = useUser();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // This should be connected to your auth system
 
   useEffect(() => {
     const handleResize = () => {
@@ -73,9 +74,6 @@ export default function Header() {
             >
               Shop Now
             </Link>
-            <button style={{marginLeft: "10px", padding: "5px 10px", border: "1px solid #fff", color: "#fff", fontSize: "0.95rem", cursor: "pointer" }} onClick={() => isLoggedIn ? setIsLoggedIn(false) : setIsLoggedIn(true)}>
-              {isLoggedIn ? "Logout" : "Login"}
-            </button>
           </span>
         </div>
         {/* Language Dropdown Justified End */}
@@ -343,12 +341,11 @@ export default function Header() {
                     </div>
                     
                     <div style={{ }}>
-                      <button
-                        onClick={() => {
-                          setIsLoggedIn(false);
-                          setUserDropdownOpen(false);
-                          // Add logout logic here
-                        }}
+                                              <button
+                          onClick={() => {
+                            logout();
+                            setUserDropdownOpen(false);
+                          }}
                         style={{
                           display: "flex",
                           alignItems: "center",
@@ -582,9 +579,8 @@ WebkitBackdropFilter: "blur(9.5px)",
                       <div style={{  }}>
                         <button
                           onClick={() => {
-                            setIsLoggedIn(false);
+                            logout();
                             setUserDropdownOpen(false);
-                            // Add logout logic here
                           }}
                           style={{
                             display: "flex",

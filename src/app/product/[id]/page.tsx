@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { useToast } from "@/components/Toast/ToastContainer";
 import Products, { Product } from "@/components/Products/Products";
 import Stars from "@/components/Products/Stars";
 import { products } from "@/data/products";
@@ -16,6 +17,7 @@ export default function ProductDetailsPage() {
   const { id } = useParams();
   const { addToCart } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  const { showToast } = useToast();
   const product = products.find((p) => p.id === Number(id)) || products[0];
   const [mainImage, setMainImage] = useState(product.image);
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
@@ -115,6 +117,7 @@ export default function ProductDetailsPage() {
                 price: product.price,
                 quantity,
               });
+              showToast(`${product.title} added to cart!`, "success");
             }}
           >
             Buy Now
@@ -124,6 +127,7 @@ export default function ProductDetailsPage() {
             onClick={() => {
               if (isInWishlist(product.id)) {
                 removeFromWishlist(product.id);
+                showToast(`${product.title} removed from wishlist!`, "info");
               } else {
                 addToWishlist({
                   id: product.id,
@@ -131,6 +135,7 @@ export default function ProductDetailsPage() {
                   image: mainImage,
                   price: product.price,
                 });
+                showToast(`${product.title} added to wishlist!`, "success");
               }
             }}
           >
