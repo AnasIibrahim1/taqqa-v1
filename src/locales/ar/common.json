@@ -14,8 +14,13 @@
     "wirelessHeadphonesDesc": "جودة صوت عالية",
     "smartWatch": "ساعة ذكية",
     "smartWatchDesc": "تتبع صحتك",
-    "todays": "اليوم",
-    "flashSales": "عروض خاطفة",
+    "today": "اليوم",
+    "flashSales": "عروض خاصة",
+    "day": "اليوم",
+    "hours": "ساعات",
+    "minutes": "دقائق",
+    "seconds": "ثواني",
+    "viewAllProducts": "عرض الكل",
     "categories": "الفئات",
     "browseByCategory": "تصفح حسب الفئة",
     "thisMonth": "هذا الشهر",
@@ -47,7 +52,10 @@
     "cartTotal": "إجمالي العربة",
     "shipping": "الشحن",
     "total": "الإجمالي",
-    "proceedToCheckout": "إتمام الطلب"
+    "proceedToCheckout": "إتمام الطلب",
+    "addToCart": "إضافة للعربة",
+    "addedToCart": "تمت إضافة المنتج للعربة"
+
   },
   "checkout": {
     "checkout": "إتمام الطلب",
@@ -150,7 +158,8 @@
     "justForYou": "من أجلك فقط",
     "seeAll": "عرض الكل",
     "empty": "فارغة",
-    "emptyDesc": "لم تقم بإضافة أي منتجات للمفضلة بعد"
+    "emptyDesc": "لم تقم بإضافة أي منتجات للمفضلة بعد",
+    "addToWishlist": "تمت إضافة المنتج للمفضلة"
   },
   "contact": {
     "contactUs": "اتصل بنا",

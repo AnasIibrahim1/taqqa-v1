@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useWishlist } from "@/context/WishlistContext";
 import { useToast } from "@/components/Toast/ToastContainer";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface Product {
   id: number;
@@ -38,7 +39,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
   const router = useRouter();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { showToast } = useToast();
-  
+  const { t } = useTranslation();
   return (
     <div
       style={{
@@ -103,7 +104,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
               image: product.image,
               price: product.price,
             });
-            showToast(`${product.title} added to wishlist!`, "success");
+            showToast(`${t("wishlist.addToWishlist")} ${product.title}`, "success");
           }
         }}
       >
@@ -165,10 +166,10 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           }}
           onClick={() => {
             onAddToCart();
-            showToast(`${product.title} added to cart!`, "success");
+            showToast(`${t("cart.addedToCart")} ${product.title}`, "success");
           }}
         >
-          Add to Cart
+          {t("cart.addToCart")}
         </div>
       </div>
       {/* Title & Price */}

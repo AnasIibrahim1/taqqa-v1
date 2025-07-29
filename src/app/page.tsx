@@ -11,11 +11,13 @@ import Titles from "@/components/Titles/Titles";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrivalsGrid } from "@/components/Box/Arrivals_Box";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function Home() {
+  const { t } = useTranslation();
 const boxList = [
   {
-    title: "Phones",
+    title: t("home.phones"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -24,7 +26,7 @@ const boxList = [
     ),
   },
   {
-    title: "Computers",
+    title: t("home.computers"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
@@ -34,7 +36,7 @@ const boxList = [
     ),
   },
   {
-    title: "SmartWatches",
+    title: t("home.smartWatches"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="6" y="6" width="12" height="12" rx="3"/>
@@ -45,7 +47,7 @@ const boxList = [
     ),
   },
   {
-    title: "Camera",
+    title: t("home.camera"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -54,7 +56,7 @@ const boxList = [
     ),
   },
   {
-    title: "HeadPhones",
+    title: t("home.headPhones"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
@@ -63,7 +65,7 @@ const boxList = [
     ),
   },
   {
-    title: "Gaming",
+    title: t("home.gaming"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2"/>
@@ -126,9 +128,9 @@ const boxList = [
 
     {/* Today's Deals */}
     <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title="Today's" />
+<Titles title={t("home.today")} />
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-      <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Flash Sales</h1>
+      <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.flashSales")}</h1>
       <Timer days={3} />
     </div>
       <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
@@ -139,8 +141,8 @@ const boxList = [
     
         {/* Categories */}
         <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title="Categories" />
-      <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Browse By Category</h1>
+<Titles title={t("home.categories")} />
+      <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.browseByCategory")}</h1>
       <div style={{width:"100%"}}>
       <Pagination pageSize={6}>
         {boxList.map((box, idx) => (
@@ -153,8 +155,8 @@ const boxList = [
 
     {/* Best Selling Products */}
     <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title="This Month" buttonText="View All" buttonLink="/shop" buttonColor="rgba(219, 68, 68, 1)" buttonTextColor="white" buttonBorder="none" buttonRadius="0px" />
-<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Best Selling Products</h1>
+<Titles title={t("home.thisMonth")} buttonText={t("home.viewAll")} buttonLink="/shop" buttonColor="rgba(219, 68, 68, 1)" buttonTextColor="white" buttonBorder="none" buttonRadius="0px" />
+<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.bestSellingProducts")}</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
       <Products />
     </div>
@@ -169,8 +171,8 @@ const boxList = [
 
     {/* Our Products */}
 <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title="Our Products" />
-<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>Explore Our Products</h1>
+<Titles title={t("home.ourProducts")} />
+<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.exploreOurProducts")}</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
       <Products showViewAllButton={true} />
     </div>
@@ -178,8 +180,8 @@ const boxList = [
 
             {/* Featured Products */}
             <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px", marginBottom:"100px"}}>
-<Titles title="Featured" />
-<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>New Arrivals</h1>
+<Titles title={t("home.featured")} />
+<h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.newArrivals")}</h1>
 <ArrivalsGrid list={featuredArrivals} />
 </div>
 
@@ -196,8 +198,8 @@ const boxList = [
       </svg>
     </div>
 </div>
-<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>FREE AND FAST DELIVERY</h3>
-<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>Free delivery for all orders over $140</p>
+<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>{t("home.freeAndFastDelivery")}</h3>
+<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>{t("home.freeDeliveryDesc")}</p>
 </div>
 <div style={{display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", flexWrap:"wrap", gap:"10px"}}>
 <div style={{padding:"15px", backgroundColor:"rgba(47, 46, 48, 0.3)", borderRadius:"50%", display:"flex", justifyContent:"center", alignItems:"center"}}>
@@ -208,8 +210,8 @@ const boxList = [
       </svg>
     </div>
 </div>
-<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>24/7 CUSTOMER SERVICE</h3>
-<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>Friendly 24/7 customer support</p>
+<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>{t("home.customerService")}</h3>
+<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>{t("home.customerServiceDesc")}</p>
 </div>
 <div style={{display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", flexWrap:"wrap", gap:"10px"}}>
 <div style={{padding:"15px", backgroundColor:"rgba(47, 46, 48, 0.3)", borderRadius:"50%", display:"flex", justifyContent:"center", alignItems:"center"}}>
@@ -220,8 +222,8 @@ const boxList = [
       </svg>
     </div>
 </div>
-<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>MONEY BACK GUARANTEE</h3>
-<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>We reurn money within 30 days</p>
+<h3 style={{fontSize:"20px", fontWeight:"600", color:"#222"}}>{t("home.moneyBack")}</h3>
+<p style={{fontSize:"14px", fontWeight:"400", color:"#222"}}>{t("home.moneyBackDesc")}</p>
 </div>
 </div>
 

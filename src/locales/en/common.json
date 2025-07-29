@@ -14,8 +14,13 @@
     "wirelessHeadphonesDesc": "Experience the best sound quality.",
     "smartWatch": "Smart Watch",
     "smartWatchDesc": "Stay connected on the go.",
-    "todays": "Today's",
+    "today": "Today's",
     "flashSales": "Flash Sales",
+    "day": "Day",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "viewAllProducts": "View All Products",
     "categories": "Categories",
     "browseByCategory": "Browse By Category",
     "thisMonth": "This Month",
@@ -47,7 +52,9 @@
     "cartTotal": "Cart Total",
     "shipping": "Shipping",
     "total": "Total",
-    "proceedToCheckout": "Proceed to Checkout"
+    "proceedToCheckout": "Proceed to Checkout",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to Cart"
   },
   "checkout": {
     "checkout": "CheckOut",
@@ -150,7 +157,8 @@
     "justForYou": "Just For You",
     "seeAll": "See All",
     "empty": "Wishlist is empty",
-    "emptyDesc": "Add some products to your wishlist to see them here"
+    "emptyDesc": "Add some products to your wishlist to see them here",
+    "addToWishlist": "Added to Wishlist"
   },
   "contact": {
     "contactUs": "Contact Us",

@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import Button from "@/components/Button/Button";
 import { AnimatePresence, motion } from "framer-motion";
 import { products as defaultProducts } from "@/data/products";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export interface Product {
   id: number;
@@ -35,6 +36,7 @@ const cardVariants = {
 };
 
 export default function Products({ products, showViewAllButton = false }: ProductsProps) {
+  const { t } = useTranslation();
   const [hovered, setHovered] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
   const { addToCart } = useCart();
@@ -81,7 +83,7 @@ export default function Products({ products, showViewAllButton = false }: Produc
       {!showAll && usedProducts.length > 4 && showViewAllButton && (
         <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
           <Button radius="2px" paddingX="8" background="#DB4444" style={{ padding: "12px 36px", fontWeight: 600, fontSize: 17 }} onClick={() => setShowAll(true)}>
-            View all products
+            {t("home.viewAll")}
           </Button>
         </div>
       )}
