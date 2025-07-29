@@ -75,7 +75,7 @@ export default function Header() {
             {t("header.sale")}
             <Link
               href="/"
-              style={{ color: "#fff", fontWeight: "normal", textDecoration: "underline", marginLeft: "10px" }}
+              style={{ color: "#fff", fontWeight: "normal", textDecoration: "underline", marginLeft: currentLanguage === 'ar' ? "0" : "10px", marginRight: currentLanguage === 'ar' ? "10px" : "0" }}
             >
               {t("header.shopNow")}
             </Link>
@@ -183,7 +183,6 @@ export default function Header() {
                     position: "absolute",
                     top: -8,
                     right: currentLanguage === 'ar' ? -8 : -8,
-                    left: currentLanguage === 'ar' ? -8 : "auto",
                     background: "#DB4444",
                     color: "#fff",
                     borderRadius: "50%",
@@ -209,8 +208,7 @@ export default function Header() {
                 style={{
                   position: "absolute",
                   top: -8,
-                  right: currentLanguage === 'ar' ? -8 : -8,
-                  left: currentLanguage === 'ar' ? -8 : "auto",
+                  right: -8,
                   background: "#DB4444",
                   color: "#fff",
                   borderRadius: "50%",
