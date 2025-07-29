@@ -113,7 +113,21 @@
     "enterEmail": "أدخل بريدك الإلكتروني",
     "support": "الدعم",
     "supportEmail": "support@example.com",
-    "supportPhone": "+1234567890"
+    "supportPhone": "+1234567890",
+    "myAccount": "حسابي",
+    "loginRegister": "تسجيل الدخول / التسجيل",
+    "cart": "العربة",
+    "wishlist": "المفضلة",
+    "shop": "المتجر",
+    "quickLink": "الروابط السريعة",
+    "privacyPolicy": "سياسة الخصوصية",
+    "termsOfUse": "الشروط والأحكام",
+    "faq": "الأسئلة الشائعة",
+    "downloadApp": "تحميل التطبيق",
+    "save3withAppNewUserOnly": "احصل على خصم 3$ للمستخدم الجديد فقط",
+    "allRightsReserved": "جميع الحقوق محفوظة",
+    "account": "حساب",
+    "contact": "اتصل بنا"
   },
   "header": {
     "sale": "تخفيضات الصيف على جميع ملابس السباحة وتوصيل مجاني - خصم 50%!",

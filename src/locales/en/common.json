@@ -112,7 +112,21 @@
     "enterEmail": "Enter your email",
     "support": "Support",
     "supportEmail": "Email: support@example.com",
-    "supportPhone": "Phone: +1 234 567 890"
+    "supportPhone": "Phone: +1 234 567 890",
+    "myAccount": "My Account",
+    "loginRegister": "Login / Register",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "shop": "Shop",
+    "quickLink": "Quick Link",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use",
+    "faq": "FAQ",
+    "downloadApp": "Download App",
+    "save3withAppNewUserOnly": "Save $3 with App New User Only",
+    "allRightsReserved": "All Rights Reserved",
+    "account": "Account",
+    "contact": "Contact"
   },
   "header": {
     "sale": "Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!",

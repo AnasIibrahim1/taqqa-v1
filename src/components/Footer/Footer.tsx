@@ -3,8 +3,10 @@ import React from "react";
 import Input from "@/components/Inputs/Input";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer style={{ width: "100%", background: "#000", color: "#FAFAFA", padding: "40px 0 20px 0" }}>
       <div
@@ -20,40 +22,40 @@ export default function Footer() {
       >
         {/* Column 1: Exclusive */}
         <div style={{ flex: "1 1 220px", minWidth: 200, maxWidth: 300, display: "flex", flexDirection: "column", gap: 16 }}>
-          <h3 style={{ fontWeight: 700, fontSize: 22 }}>Exclusive</h3>
-          <span>Subscribe</span>
-          <span>Get 10% off your first order</span>
+          <h3 style={{ fontWeight: 700, fontSize: 22 }}>{t("footer.exclusive")}</h3>
+          <span>{t("footer.subscribe")}</span>
+          <span>{t("footer.get10off")}</span>
           <form style={{ display: "flex", gap: 8, marginTop: 8 }}>
-            <Input border="1px solid white" borderBottom="1px solid white" width="80%" icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 1.5L8.25 9.75" stroke="#DB4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M16.5 1.5L11.25 16.5L8.25 9.75L1.5 6.75L16.5 1.5Z" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} placeholder="Enter your email" type="email" />
-          </form>
+            <Input border="1px solid white" borderBottom="1px solid white" width="80%" icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 1.5L8.25 9.75" stroke="#DB4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M16.5 1.5L11.25 16.5L8.25 9.75L1.5 6.75L16.5 1.5Z" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} placeholder={t("footer.enterEmail")} type="email" />
+          </form>   
         </div>
         {/* Column 2: Support */}
         <div style={{ flex: "1 1 180px", minWidth: 150, maxWidth: 220, display: "flex", flexDirection: "column", gap: 10 }}>
-          <h4 style={{ fontWeight: 700, fontSize: 18 }}>Support</h4>
-          <span>Email: support@example.com</span>
-          <span>Phone: +1 234 567 890</span>
+          <h4 style={{ fontWeight: 700, fontSize: 18 }}>{t("footer.support")}</h4>
+          <span>{t("footer.supportEmail")}</span>
+          <span>{t("footer.supportPhone")}</span>
         </div>
         {/* Column 3: Account */}
         <div style={{ flex: "1 1 180px", minWidth: 150, maxWidth: 220, display: "flex", flexDirection: "column", gap: 10 }}>
-          <h4 style={{ fontWeight: 700, fontSize: 18 }}>Account</h4>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>My Account</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Login / Register</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Cart</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Wishlist</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Shop</a>
+          <h4 style={{ fontWeight: 700, fontSize: 18 }}>{t("footer.account")}</h4>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.myAccount")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.loginRegister")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.cart")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.wishlist")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.shop")}</a>
         </div>
         {/* Column 4: Quick Link */}
         <div style={{ flex: "1 1 180px", minWidth: 150, maxWidth: 220, display: "flex", flexDirection: "column", gap: 10 }}>
-          <h4 style={{ fontWeight: 700, fontSize: 18 }}>Quick Link</h4>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Privacy Policy</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Terms of Use</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>FAQ</a>
-          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>Contact</a>
+          <h4 style={{ fontWeight: 700, fontSize: 18 }}>{t("footer.quickLink")}</h4>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.privacyPolicy")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.termsOfUse")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.faq")}</a>
+          <a href="#" style={{ color: "#FAFAFA", textDecoration: "none" }}>{t("footer.contact")}</a>
         </div>
         {/* Column 5: Download App */}
         <div style={{ flex: "1 1 220px", minWidth: 200, maxWidth: 300, display: "flex", flexDirection: "column", gap: 12 }}>
-          <h4 style={{ fontWeight: 700, fontSize: 18 }}>Download App</h4>
-          <span style={{ fontSize: 14, color: "#ccc" }}>Save $3 with App New User Only</span>
+          <h4 style={{ fontWeight: 700, fontSize: 18 }}>{t("footer.downloadApp")}</h4>
+          <span style={{ fontSize: 14, color: "#ccc" }}>{t("footer.save3withAppNewUserOnly")}</span>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* QR Code */}
             <Image src="icons/codes/QrCode.svg" alt="QR Code" width={80} height={80} style={{ background: "#fff" }} />
@@ -82,7 +84,7 @@ export default function Footer() {
       </div>
       {/* Copyright */}
       <div style={{ textAlign: "center", color: "#aaa", fontSize: 14, marginTop: 32 }}>
-        &copy; {new Date().getFullYear()} Your Company. All rights reserved.
+        &copy; {new Date().getFullYear()} {t("footer.allRightsReserved")}
       </div>
       {/* Responsive styles */}
       <style>{`
