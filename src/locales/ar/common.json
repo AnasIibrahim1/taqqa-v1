@@ -127,7 +127,21 @@
     "home": "الرئيسية",
     "shop": "المتجر",
     "about": "من نحن",
-    "contact": "اتصل بنا"
+    "contact": "اتصل بنا",
+    "woman's fashion": "أزياء النساء",
+    "men's fashion": "أزياء الرجال",
+    "electronics": "الإلكترونيات",
+    "home & life style": "المنزل ونمط الحياة",
+    "medicine": "الأدوية",
+    "sports": "الرياضة",
+    "babys & toys": "الأطفال والألعاب",
+    "groceries & pets": "البقالة والحيوانات الأليفة",
+    "healthy & beauty": "الصحة والجمال",
+    "dresses": "الفساتين",
+    "shoes": "الأحذية",
+    "bags": "الحقائب",
+    "shirts": "القمصان",
+    "watches": "الساعات"
   },
   "wishlist": {
     "myWishlist": "مفضلتي",

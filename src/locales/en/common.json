@@ -127,7 +127,21 @@
     "home": "Home",
     "shop": "Shop",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "woman's fashion": "Woman's Fashion",
+    "men's fashion": "Men's Fashion",
+    "electronics": "Electronics",
+    "home & life style": "Home & Life Style",
+    "medicine": "Medicine",
+    "sports": "Sports",
+    "babys & toys": "Babies & Toys",
+    "groceries & pets": "Groceries & Pets",
+    "healthy & beauty": "Healthy & Beauty",
+    "dresses": "Dresses",
+    "shoes": "Shoes",
+    "bags": "Bags",
+    "shirts": "Shirts",
+    "watches": "Watches"
   },
   "wishlist": {
     "myWishlist": "My Wishlist",

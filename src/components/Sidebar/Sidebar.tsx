@@ -1,5 +1,7 @@
 "use client"
 import React, { useState } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 const categories = [
   {
@@ -63,8 +65,9 @@ const categories = [
 export default function Sidebar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const { t } = useTranslation();
+  const { currentLanguage, changeLanguage } = useLanguage();
 
-  // Sidebar for large screens (كلمات فقط)
   const sidebarContent = (
     <nav className="pt-6">
       <ul className="space-y-2">
@@ -76,15 +79,15 @@ export default function Sidebar() {
                   className="flex items-center justify-between w-full px-3 py-2 rounded hover:bg-gray-100 transition"
                   onClick={() => setOpenDropdown((prev) => (prev === cat.name ? null : cat.name))}
                 >
-                  <span>{cat.name}</span>
+                  <span>{t(`sidebar.${cat.name}`)}</span>
                   <svg
-                    className={`w-4 h-4 ml-2 transition-transform ${openDropdown === cat.name ? "rotate-90" : ""}`}
+                    className={`w-4 h-4 ${currentLanguage === 'ar' ? 'mr-2' : 'ml-2'} transition-transform ${openDropdown === cat.name ? "rotate-90" : ""}`}
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
                     viewBox="0 0 24 24"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d={currentLanguage === 'ar' ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
                   </svg>
                 </button>
                 {openDropdown === cat.name && (
@@ -92,7 +95,7 @@ export default function Sidebar() {
                     {cat.subcategories.map((sub) => (
                       <li key={sub}>
                         <button className="w-full text-left px-2 py-1 rounded hover:bg-gray-50 text-sm">
-                          {sub}
+                          {t(`sidebar.${sub.toLowerCase()}`)}
                         </button>
                       </li>
                     ))}
@@ -101,7 +104,7 @@ export default function Sidebar() {
               </div>
             ) : (
               <button className="w-full px-3 py-2 rounded hover:bg-gray-100 text-left transition">
-                {cat.name}
+                {t(`sidebar.${cat.name}`)}
               </button>
             )}
           </li>
@@ -133,7 +136,7 @@ export default function Sidebar() {
     <>
       {/* Sidebar for large screens */}
       <aside
-        className="hidden lg:block border-r border-gray-200"
+        className={`hidden lg:block ${currentLanguage === 'ar' ? 'border-l border-gray-200' : 'border-r border-gray-200'}`}
         style={{ minWidth: "25%" }}
       >
         {sidebarContent}
