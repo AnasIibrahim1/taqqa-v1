@@ -243,7 +243,9 @@
   },
   "common": {
     "searchPlaceholder": "ابحث عن المنتجات...",
-    "remove": "إزالة"
+    "remove": "إزالة",
+    "products": "المنتجات",
+    "noProductsFound": "لا توجد منتجات في هذه الفئة"
   },
   "breadcrumb": {
     "home": "الرئيسية",

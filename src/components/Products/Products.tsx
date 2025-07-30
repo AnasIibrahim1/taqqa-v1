@@ -6,6 +6,7 @@ import Button from "@/components/Button/Button";
 import { AnimatePresence, motion } from "framer-motion";
 import { products as defaultProducts } from "@/data/products";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useRouter } from "next/navigation";
 
 export interface Product {
   id: number;
@@ -21,6 +22,8 @@ export interface Product {
 interface ProductsProps {
   products?: Product[];
   showViewAllButton?: boolean;
+  viewAllLink?: string;
+  alwaysShowAll?: boolean;
 }
 
 const gridVariants = {
@@ -35,28 +38,38 @@ const cardVariants = {
   exit: { opacity: 0, y: -40, scale: 0.95, transition: { duration: 0.3 } },
 };
 
-export default function Products({ products, showViewAllButton = false }: ProductsProps) {
+export default function Products({ products, showViewAllButton = false, viewAllLink, alwaysShowAll = false }: ProductsProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const [hovered, setHovered] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
   const { addToCart } = useCart();
 
   const usedProducts = products && products.length > 0 ? products : defaultProducts;
-  const visibleProducts = showAll || usedProducts.length <= 4 ? usedProducts : usedProducts.slice(0, 4);
+  const visibleProducts = alwaysShowAll ? usedProducts : (showAll || usedProducts.length <= 4 ? usedProducts : usedProducts.slice(0, 4));
+
+  const handleViewAllClick = () => {
+    if (viewAllLink) {
+      router.push(viewAllLink);
+    } else {
+      setShowAll(true);
+    }
+  };
 
   return (
     <div style={{ width: "100%", margin: "0 auto", padding: "2rem 0" }}>
       <AnimatePresence mode="wait">
         <motion.div
-          key={showAll ? "all" : "partial"}
+          key={showAll || alwaysShowAll ? "all" : "partial"}
           initial="hidden"
           animate="visible"
           exit="exit"
           variants={gridVariants}
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 280px))",
             gap: 32,
+            justifyContent: "center",
           }}
         >
           {visibleProducts.map((product) => (
@@ -80,10 +93,10 @@ export default function Products({ products, showViewAllButton = false }: Produc
         </motion.div>
       </AnimatePresence>
       {/* View all products button */}
-      {!showAll && usedProducts.length > 4 && showViewAllButton && (
+      {!alwaysShowAll && !showAll && usedProducts.length > 4 && showViewAllButton && (
         <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-          <Button radius="2px" paddingX="8" background="#DB4444" style={{ padding: "12px 36px", fontWeight: 600, fontSize: 17 }} onClick={() => setShowAll(true)}>
-            {t("home.viewAll")}
+          <Button radius="2px" paddingX="8" background="#DB4444" style={{ padding: "12px 36px", fontWeight: 600, fontSize: 17 }} onClick={handleViewAllClick}>
+            {t("home.viewAllProducts")}
           </Button>
         </div>
       )}

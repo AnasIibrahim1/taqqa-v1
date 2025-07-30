@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+
 
 interface ArrivalsBoxProps {
   image: string;
@@ -9,10 +11,11 @@ interface ArrivalsBoxProps {
 }
 
 export function Arrivals_Box({ image, title, description, link }: ArrivalsBoxProps) {
+  const { currentLanguage } = useLanguage();
   return (
     <div style={{ width: "100%", height: "100%", backgroundColor: "#000", borderRadius: "5px", position: "relative" }}>
       <Image src={image} alt={title} width={500} height={500} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      <div style={{ position: "absolute", bottom: 0, left: 0, padding: "20px", color: "#fff" }}>
+      <div style={{ position: "absolute", bottom: 0, [currentLanguage === 'ar' ? 'left' : 'left']: 0, padding: "20px", color: "#fff", direction: currentLanguage === 'ar' ? 'ltr' : 'inherit' }}>
         <h4 style={{ fontSize: "20px", fontWeight: "600", color: "#fff" }}>{title}</h4>
         <p>{description}</p>
         <Link href={link} style={{ textDecoration: "underline", color: "#fff" }}>Shop Now</Link>

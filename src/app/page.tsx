@@ -12,12 +12,14 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrivalsGrid } from "@/components/Box/Arrivals_Box";
 import { useTranslation } from "@/hooks/useTranslation";
+import { flashSales, bestSelling, products } from "@/data/products";
 
 export default function Home() {
   const { t } = useTranslation();
 const boxList = [
   {
-    title: t("home.phones"),
+    title: "Phones",
+    displayTitle: t("home.phones"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -26,7 +28,8 @@ const boxList = [
     ),
   },
   {
-    title: t("home.computers"),
+    title: "Computers",
+    displayTitle: t("home.computers"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
@@ -36,7 +39,8 @@ const boxList = [
     ),
   },
   {
-    title: t("home.smartWatches"),
+    title: "SmartWatches",
+    displayTitle: t("home.smartWatches"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="6" y="6" width="12" height="12" rx="3"/>
@@ -47,7 +51,8 @@ const boxList = [
     ),
   },
   {
-    title: t("home.camera"),
+    title: "Camera",
+    displayTitle: t("home.camera"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -56,7 +61,8 @@ const boxList = [
     ),
   },
   {
-    title: t("home.headPhones"),
+    title: "HeadPhones",
+    displayTitle: t("home.headPhones"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
@@ -65,7 +71,8 @@ const boxList = [
     ),
   },
   {
-    title: t("home.gaming"),
+    title: "Gaming",
+    displayTitle: t("home.gaming"),
     icon: (
       <svg width="50" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2"/>
@@ -134,7 +141,7 @@ const boxList = [
       <Timer days={3} />
     </div>
       <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-        <Products showViewAllButton={true}/>
+        <Products products={flashSales} showViewAllButton={true} viewAllLink="/flashsales"/>
       </div>
     <hr style={{width:"100%", border:"1px solid #eee", margin:"20px 0"}} />
     </div>
@@ -146,7 +153,7 @@ const boxList = [
       <div style={{width:"100%"}}>
       <Pagination pageSize={6}>
         {boxList.map((box, idx) => (
-          <Box key={idx} icon={box.icon} title={box.title} />
+          <Box key={idx} icon={box.icon} title={box.title} displayTitle={box.displayTitle} link={`/categories/${encodeURIComponent(box.title)}`} />
         ))}
       </Pagination>
       </div>
@@ -155,10 +162,10 @@ const boxList = [
 
     {/* Best Selling Products */}
     <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
-<Titles title={t("home.thisMonth")} buttonText={t("home.viewAll")} buttonLink="/shop" buttonColor="rgba(219, 68, 68, 1)" buttonTextColor="white" buttonBorder="none" buttonRadius="0px" />
+<Titles title={t("home.thisMonth")} buttonText={t("home.viewAll")} buttonLink="/bestselling" buttonColor="rgba(219, 68, 68, 1)" buttonTextColor="white" buttonBorder="none" buttonRadius="0px" />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.bestSellingProducts")}</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-      <Products />
+      <Products products={bestSelling} showViewAllButton={false} viewAllLink="/bestselling"/>
     </div>
     </div>
 
@@ -174,7 +181,7 @@ const boxList = [
 <Titles title={t("home.ourProducts")} />
 <h1 style={{fontSize:"36px", fontWeight:"600", color:"#222"}}>{t("home.exploreOurProducts")}</h1>
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-      <Products showViewAllButton={true} />
+      <Products products={products} showViewAllButton={true} viewAllLink="/products" />
     </div>
     </div>
 

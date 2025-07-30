@@ -24,7 +24,7 @@
     "categories": "Categories",
     "browseByCategory": "Browse By Category",
     "thisMonth": "This Month",
-    "viewAll": "View All",
+    "viewAll": "View All ",
     "bestSellingProducts": "Best Selling Products",
     "ourProducts": "Our Products",
     "exploreOurProducts": "Explore Our Products",
@@ -241,7 +241,9 @@
   },
   "common": {
     "searchPlaceholder": "What are you looking for?",
-    "remove": "Remove"
+    "remove": "Remove",
+    "products": "Products",
+    "noProductsFound": "No products found in this category"
   },
   "breadcrumb": {
     "home": "Home",

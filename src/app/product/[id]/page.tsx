@@ -198,7 +198,7 @@ export default function ProductDetailsPage() {
     <div style={{width:"100%", display:"flex", flexDirection:"column", flexWrap:"wrap", gap:"20px", marginTop:"100px"}}>
 <Titles title={t("product.relatedItems")} />
     <div style={{width:"100%", display:"flex", flexDirection:"row", flexWrap:"wrap", gap:"20px"}}>
-      <Products />
+      <Products showViewAllButton={true} viewAllLink="/products" />
     </div>
     </div>
     </>

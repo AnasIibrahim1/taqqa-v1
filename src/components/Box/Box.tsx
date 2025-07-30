@@ -1,7 +1,9 @@
 "use client"
-export default function Box({icon, title}: {icon: React.ReactNode, title: string}) {
-    return (
-        <div 
+import Link from "next/link";
+export default function Box({icon, title, displayTitle, link}: {icon: React.ReactNode, title: string, displayTitle?: string, link?: string}) {
+        const content = (    
+            <>
+            <div 
             style={{
                 width:"170px", 
                 height:"145px", 
@@ -33,7 +35,9 @@ export default function Box({icon, title}: {icon: React.ReactNode, title: string
             }}
         >
             {icon}
-            <h4 style={{fontSize:"16px"}}>{title}</h4>
+            <h4 style={{fontSize:"16px"}}>{displayTitle || title}</h4>
         </div>
-    )
-} 
+        </>
+    );
+    return link ? <Link href={link}>{content}</Link> : content;
+}

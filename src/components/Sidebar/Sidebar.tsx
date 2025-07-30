@@ -103,7 +103,7 @@ export default function Sidebar() {
                 )}
               </div>
             ) : (
-              <button className="w-full px-3 py-2 rounded hover:bg-gray-100 text-left transition">
+              <button className="w-full px-3 py-2 rounded hover:bg-gray-100 text-right transition">
                 {t(`sidebar.${cat.name}`)}
               </button>
             )}

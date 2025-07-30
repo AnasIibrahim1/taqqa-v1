@@ -125,7 +125,7 @@ export default function WishlistPage() {
     <div className="justforu">
         <Titles title={t("wishlist.justForYou")} buttonText={t("wishlist.seeAll")} buttonLink="/shop" buttonColor="transparent" buttonTextColor="black" buttonBorder="1px solid #000" buttonRadius="0px" />
         <div>
-        <Products/>
+        <Products viewAllLink="/products"/>
         </div>
     </div>
     </>
