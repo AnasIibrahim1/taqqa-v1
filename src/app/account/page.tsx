@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useUser } from "@/context/UserContext";
 import { useToast } from "@/components/Toast/ToastContainer";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Mock user data to simulate database data
 const defaultUserData = {
@@ -15,34 +17,36 @@ const defaultUserData = {
   currentPassword: "123456"
 };
 
-const sidebarGroups = [
-  {
-    title: "Manage My Account",
-    items: [
-      { key: "profile", label: "My Profile" },
-      { key: "address", label: "Address Book" },
-      { key: "payment", label: "My Payment Options" },
-    ],
-  },
-  {
-    title: "My Orders",
-    items: [
-      { key: "returns", label: "My Returns" },
-      { key: "cancellations", label: "My Cancellations" },
-    ],
-  },
-  {
-    title: "My Wishlist",
-    items: [
-    ],
-  },
-];
+
 
 export default function AccountPage() {
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
+  const sidebarGroups = [
+    {
+      title: t("account.Manage My Account"),
+      items: [
+        { key: "profile", label: t("account.My Profile") },
+        { key: "address", label: t("account.Address Book") },
+        { key: "payment", label: t("account.My Payment Options") },
+      ],
+    },
+    {
+      title: "My Orders",
+      items: [
+        { key: "returns", label: t("account.My Returns") },
+        { key: "cancellations", label: t("account.My Cancellations") },
+      ],
+    },
+    {
+      title: "My Wishlist",
+      items: [
+      ],
+    },
+  ];
   const { user, isLoggedIn, updateUser } = useUser();
   const { showToast } = useToast();
   const router = useRouter();
-
   // Redirect if not logged in
   useEffect(() => {
     if (!isLoggedIn) {
@@ -83,39 +87,39 @@ export default function AccountPage() {
     const newErrors: {[key: string]: string} = {};
 
     if (!profileData.firstName.trim()) {
-      newErrors.firstName = "First name is required";
+      newErrors.firstName = t("account.firstNameIsRequired");
     }
 
     if (!profileData.lastName.trim()) {
-      newErrors.lastName = "Last name is required";
+      newErrors.lastName = t("account.lastNameIsRequired");
     }
 
     if (!profileData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = t("account.emailIsRequired");
     } else if (!/\S+@\S+\.\S+/.test(profileData.email)) {
-      newErrors.email = "Please enter a valid email";
+      newErrors.email = t("account.pleaseEnterAValidEmailAddress");
     }
 
     if (!profileData.address.trim()) {
-      newErrors.address = "Address is required";
+      newErrors.address = t("account.addressIsRequired");
     }
 
     // Password validation (only if user is trying to change password)
     if (profileData.newPassword || profileData.confirmPassword || profileData.currentPassword) {
       if (!profileData.currentPassword) {
-        newErrors.currentPassword = "Current password is required to change password";
+        newErrors.currentPassword = t("account.currentPasswordIsRequired");
       } else if (profileData.currentPassword !== defaultUserData.currentPassword) {
-        newErrors.currentPassword = "Current password is incorrect";
+        newErrors.currentPassword = t("account.currentPasswordIsIncorrect");
       }
       if (!profileData.newPassword) {
-        newErrors.newPassword = "New password is required";
+        newErrors.newPassword = t("account.newPasswordIsRequired");
       } else if (profileData.newPassword.length < 6) {
-        newErrors.newPassword = "Password must be at least 6 characters";
+        newErrors.newPassword = t("account.passwordMustBeAtLeast6Characters");
       }
       if (!profileData.confirmPassword) {
-        newErrors.confirmPassword = "Please confirm your new password";
+        newErrors.confirmPassword = t("account.pleaseConfirmYourNewPassword");
       } else if (profileData.newPassword !== profileData.confirmPassword) {
-        newErrors.confirmPassword = "Passwords do not match";
+        newErrors.confirmPassword = t("account.passwordsDoNotMatch");
       }
     }
 
@@ -147,8 +151,8 @@ export default function AccountPage() {
         }
       });
       
-      showToast("Profile updated successfully!", "success");
-      setSubmitMessage("Profile updated successfully!");
+      showToast(t("account.profileUpdatedSuccessfully"), "success");
+      setSubmitMessage(t("account.profileUpdatedSuccessfully"));
       
       // Clear password fields after successful update
       setProfileData(prev => ({
@@ -159,8 +163,8 @@ export default function AccountPage() {
       }));
 
     } catch (error) {
-      showToast("Error updating profile. Please try again.", "error");
-      setSubmitMessage("Error updating profile. Please try again.");
+      showToast(t("account.errorUpdatingProfile"), "error");
+      setSubmitMessage(t("account.errorUpdatingProfile"));
     } finally {
       setIsSubmitting(false);
     }
@@ -184,7 +188,7 @@ export default function AccountPage() {
   const sectionContent = {
     profile: (
       <>
-        <h2 className="text-2xl font-bold mb-6">Edit Profile</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("account.editProfile")}</h2>
         {submitMessage && (
           <div className={`mb-4 p-3 rounded ${submitMessage.includes("Error") ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"}`}>
             {submitMessage}
@@ -194,7 +198,7 @@ export default function AccountPage() {
           <div className="flex flex-wrap -mx-3 mb-6">
             <div className="w-full md:w-1/2 px-3 mb-6 md:mb-0">
               <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                First Name
+                  {t("account.firstName")}
               </label>
               <input 
                 className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.firstName ? 'border-red-500' : 'border-gray-200'}`}
@@ -206,7 +210,7 @@ export default function AccountPage() {
             </div>
             <div className="w-full md:w-1/2 px-3">
               <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                Last Name
+                {t("account.lastName")}
               </label>
               <input 
                 className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.lastName ? 'border-red-500' : 'border-gray-200'}`}
@@ -221,7 +225,7 @@ export default function AccountPage() {
           <div className="flex flex-wrap -mx-3 mb-6">
             <div className="w-full px-3">
               <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                Email Address
+                {t("account.emailAddress")}
               </label>
               <input 
                 className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.email ? 'border-red-500' : 'border-gray-200'}`}
@@ -236,7 +240,7 @@ export default function AccountPage() {
           <div className="flex flex-wrap -mx-3 mb-6">
             <div className="w-full px-3">
               <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                Address
+                {t("account.address")}
               </label>
               <textarea 
                 className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.address ? 'border-red-500' : 'border-gray-200'}`}
@@ -250,10 +254,10 @@ export default function AccountPage() {
 
           <div className="flex flex-wrap -mx-3 mb-6">
             <div className="w-full px-3">
-              <h3 className="text-xl font-bold mb-4">Change Password</h3>
+              <h3 className="text-xl font-bold mb-4">{t("account.changePassword")}</h3>
               <div className="mb-4">
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                  Current Password
+                  {t("account.currentPassword")}
                 </label>
                 <input 
                   className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.currentPassword ? 'border-red-500' : 'border-gray-200'}`}
@@ -266,7 +270,7 @@ export default function AccountPage() {
               </div>
               <div className="mb-4">
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                  New Password
+                  {t("account.newPassword")}
                 </label>
                 <input 
                   className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.newPassword ? 'border-red-500' : 'border-gray-200'}`}
@@ -279,7 +283,7 @@ export default function AccountPage() {
               </div>
               <div className="mb-4">
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                  Confirm New Password
+                  {t("account.confirmNewPassword")}
                 </label>
                 <input 
                   className={`appearance-none block w-full bg-gray-50 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 ${errors.confirmPassword ? 'border-red-500' : 'border-gray-200'}`}
@@ -301,14 +305,14 @@ export default function AccountPage() {
                 onClick={handleCancel}
                 disabled={isSubmitting}
               >
-                Cancel
+                {t("account.cancel")}
               </button>
               <button 
                 type="submit" 
                 className="bg-[#DB4444] hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition-colors disabled:opacity-50"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Saving..." : "Save Changes"}
+                {isSubmitting ? t("account.saving") : t("account.saveChanges")}
               </button>
             </div>
           </div>
@@ -317,31 +321,31 @@ export default function AccountPage() {
     ),
     address: (
       <>
-        <h2 className="text-2xl font-bold mb-4">Address Book</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("account.addressBook")}</h2>
         <p>Test address content.</p>
       </>
     ),
     payment: (
       <>
-        <h2 className="text-2xl font-bold mb-4">Payment Options</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("account.paymentOptions")}</h2>
         <p>Test payment content.</p>
       </>
     ),
     returns: (
       <>
-        <h2 className="text-2xl font-bold mb-4">Returns</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("account.returns")}</h2>
         <p>Test returns content.</p>
       </>
     ),
     cancellations: (
       <>
-        <h2 className="text-2xl font-bold mb-4">Cancellations</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("account.cancellations")}</h2>
         <p>Test cancellations content.</p>
       </>
     ),
     wishlist: (
       <>
-        <h2 className="text-2xl font-bold mb-4">Wishlist</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("account.wishlist")}</h2>
         <p>Test wishlist content.</p>
       </>
     ),
@@ -350,8 +354,8 @@ export default function AccountPage() {
   return (
     <div className="flex flex-col w-full bg-white justify-start items-start">
       <div className="flex flex-row w-full justify-between items-center">     
-        <Breadcrumb customNames={{'/account' : 'My Account'}}/>
-        <h1>Welcome, {user?.firstName || 'User'}!</h1>
+        <Breadcrumb customNames={{'/account' : t("breadcrumb.account")}}/>
+        <h1>{t("account.welcome")}, {user?.firstName || 'User'}!</h1>
       </div>
       <div className="flex flex-row w-full justify-between">
         {/* Sidebar */}
@@ -360,7 +364,7 @@ export default function AccountPage() {
             <ul className="space-y-8">
               {sidebarGroups.map((group) => (
                 <li key={group.title}>
-                  <div className="mb-2 font-semibold text-black text-lg">{group.title}</div>
+                  <div className="mb-2 font-semibold text-black text-lg">{t(`account.${group.title}`)}</div>
                   <ul className="space-y-4 mb-2">
                     {group.items.map((item) => (
                       <li
