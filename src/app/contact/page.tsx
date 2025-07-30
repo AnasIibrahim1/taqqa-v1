@@ -4,8 +4,13 @@ import React, { useState } from "react";
 import Button from "@/components/Button/Button";
 import Input from "@/components/Inputs/Input";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
+
 
 export default function ContactPage() {
+  const { currentLanguage, changeLanguage } = useLanguage();
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -62,28 +67,28 @@ export default function ContactPage() {
     };
 
     if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("contact.nameIsRequired");
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters";
+      newErrors.name = t("contact.nameMustBeAtLeast2Characters");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = t("contact.emailIsRequired");
     } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = t("contact.pleaseEnterAValidEmailAddress");
     }
 
     if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
+      newErrors.phone = t("contact.phoneNumberIsRequired");
     } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(formData.phone.replace(/\s/g, ''))) {
-      newErrors.phone = "Please enter a valid phone number";
+      newErrors.phone = t("contact.pleaseEnterAValidPhoneNumber");
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
+      newErrors.message = t("contact.messageIsRequired");
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters";
+      newErrors.message = t("contact.messageMustBeAtLeast10Characters");
     }
 
     setErrors(newErrors);
@@ -128,39 +133,39 @@ export default function ContactPage() {
     <div className=" bg-white py-16 flex flex-col items-center">
       <div className="max-w-6xl mx-auto px-4 ">
         <Breadcrumb customNames={{
-          "/contact": "Contact Us"
+          "/contact": t("contact.breadcrumb")
         }} />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12" style={{}}>
-          <div className="lg:col-span-1 space-y-8" style={{padding: "40px", backgroundColor: "rgba(255, 255, 255, 1)", boxShadow: "0 0 10px 0 rgba(0, 0, 0, 0.1)", borderRadius: "10px" }}>
+          <div className="lg:col-span-1 space-y-8" style={{padding: currentLanguage === 'ar' ? "20px" : "40px", backgroundColor: "rgba(255, 255, 255, 1)", boxShadow: "0 0 10px 0 rgba(0, 0, 0, 0.1)", borderRadius: "10px" }}>
             <div className="text-center lg:text-left">
-              <div className="flex justify-center lg:justify-start items-center mb-4">
-                <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mr-4">
+              <div className={`flex mb-4 justify-center lg:justify-start items-center`}>
+                <div className={`w-12 h-12 bg-red-600 rounded-full flex items-center justify-center ${currentLanguage === 'ar' ? 'ml-4' : 'mr-4'}`}>
                   <svg width="24" height="24" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Call To Us</h3>
+                <h3 className="text-xl font-semibold text-gray-900">{t("contact.callToUs")}</h3>
               </div>
-              <p className="text-gray-600 mb-2">We are available 24/7, 7 days a week.</p>
-              <p className="text-gray-800 font-medium">Phone: +8801611112222</p>
+              <p className={`text-gray-600 mb-2 ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.weAreAvailable")}</p>
+              <p className={`text-gray-800 font-medium ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.phone")}: +8801611112222</p>
             </div>
 
             <div className="border-t border-gray-200 my-8"></div>
 
             <div className="text-center lg:text-left">
               <div className="flex justify-center lg:justify-start items-center mb-4">
-                <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mr-4">
+                <div className={`w-12 h-12 bg-red-600 rounded-full flex items-center justify-center ${currentLanguage === 'ar' ? 'ml-4' : 'mr-4'}`}>
                   <svg width="24" height="24" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Write To US</h3>
+                <h3 className={`text-xl font-semibold text-gray-900 ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.writeToUs")}</h3>
               </div>
-              <p className="text-gray-600 mb-4">Fill out our form and we will contact you within 24 hours.</p>
+              <p className={`text-gray-600 mb-4 ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.fillOutOurForm")}</p>
               <div className="space-y-1">
-                <p className="text-gray-800 font-medium">Emails: customer@exclusive.com</p>
-                <p className="text-gray-800 font-medium">Emails: support@exclusive.com</p>
+                <p className={`text-gray-800 font-medium ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.emails")}: customer@exclusive.com</p>
+                <p className={`text-gray-800 font-medium ${currentLanguage === 'ar' ? 'text-right' : ''}`}>{t("contact.emails")}: support@exclusive.com</p>
               </div>
             </div>
           </div>
@@ -181,7 +186,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <Input
-                      placeholder="Your Name *"
+                      placeholder={t("contact.yourName")}
                       value={formData.name}
                       onChange={handleInputChange("name")}
                       width="100%"
@@ -198,7 +203,7 @@ export default function ContactPage() {
                   <div>
                     <Input
                       type="email"
-                      placeholder="Your Email *"
+                      placeholder={t("contact.yourEmail")}
                       value={formData.email}
                       onChange={handleInputChange("email")}
                       width="100%"
@@ -215,7 +220,7 @@ export default function ContactPage() {
                   <div>
                     <Input
                       type="tel"
-                      placeholder="Your Phone *"
+                      placeholder={t("contact.yourPhone")}
                       value={formData.phone}
                       onChange={handleInputChange("phone")}
                       width="100%"
@@ -233,7 +238,7 @@ export default function ContactPage() {
 
                 <div>
                   <textarea
-                    placeholder="Your Message"
+                    placeholder={t("contact.yourMessage")}
                     value={formData.message}
                     onChange={handleInputChange("message")}
                     rows={6}
@@ -267,10 +272,10 @@ export default function ContactPage() {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        Sending...
+                        {t("contact.sending")}
                       </div>
                     ) : (
-                      "Send Message"
+                      t("contact.sendMessage")
                     )}
                   </Button>
                 </div>

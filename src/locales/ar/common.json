@@ -190,7 +190,19 @@
     "yourMessage": "رسالتك",
     "thankYou": "شكراً لك",
     "sending": "جاري الإرسال...",
-    "sendMessage": "إرسال الرسالة"
+    "sendMessage": "إرسال الرسالة",
+    "breadcrumb": "اتصل بنا",
+    "nameIsRequired": "اسم مطلوب",
+    "nameMustBeAtLeast2Characters": "اسم يجب أن يكون على الأقل 2 حروف",
+    "emailIsRequired": "بريد إلكتروني مطلوب",
+    "pleaseEnterAValidEmailAddress": "يرجى إدخال بريد إلكتروني صالح",
+    "phoneNumberIsRequired": "رقم هاتف مطلوب",
+    "pleaseEnterAValidPhoneNumber": "يرجى إدخال رقم هاتف صالح",
+    "messageIsRequired": "رسالة مطلوبة",
+    "messageMustBeAtLeast10Characters": "يجب أن تكون الرسالة على الأقل 10 حروف",
+    "weAreAvailable": "نحن متاحون 24/7, 7 أيام في الأسبوع.",
+    "fillOutOurForm": "املأ النموذج أدناه",
+    "emails": "البريد الإلكتروني"
   },
   "about": {
     "about": "من نحن",
@@ -214,5 +226,8 @@
   "common": {
     "searchPlaceholder": "ابحث عن المنتجات...",
     "remove": "إزالة"
+  },
+  "breadcrumb": {
+    "home": "الرئيسية"
   }
 }

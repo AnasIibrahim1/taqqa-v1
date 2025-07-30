@@ -178,7 +178,7 @@
     "contactUs": "Contact Us",
     "callToUs": "Call To Us",
     "available": "We are available 24/7, 7 days a week.",
-    "phone": "Phone: +8801611112222",
+    "phone": "Phone:",
     "writeToUs": "Write To Us",
     "fillForm": "Fill out our form and we will contact you within 24 hours.",
     "customerEmail": "Emails: customer@exclusive.com",
@@ -189,7 +189,19 @@
     "yourMessage": "Your Message",
     "thankYou": "Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.",
     "sending": "Sending...",
-    "sendMessage": "Send Message"
+    "sendMessage": "Send Message",
+    "breadcrumb": "Contact Us",
+    "nameIsRequired": "Name is required",
+    "nameMustBeAtLeast2Characters": "Name must be at least 2 characters",
+    "emailIsRequired": "Email is required",
+    "pleaseEnterAValidEmailAddress": "Please enter a valid email address",
+    "phoneNumberIsRequired": "Phone number is required",
+    "pleaseEnterAValidPhoneNumber": "Please enter a valid phone number",
+    "messageIsRequired": "Message is required",
+    "messageMustBeAtLeast10Characters": "Message must be at least 10 characters",
+    "weAreAvailable": "We are available 24/7, 7 days a week.",
+    "fillOutOurForm": "Fill out our form and we will contact you within 24 hours.",
+    "emails": "Email"
   },
   "about": {
     "about": "About",
@@ -213,6 +225,9 @@
   "common": {
     "searchPlaceholder": "What are you looking for?",
     "remove": "Remove"
+  },
+  "breadcrumb": {
+    "home": "Home"
   }
 
 }
