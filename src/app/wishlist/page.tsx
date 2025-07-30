@@ -12,6 +12,7 @@ import Titles from "@/components/Titles/Titles";
 import Products from "@/components/Products/Products";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useLanguage } from "@/context/LanguageContext";
+import { forYou } from "@/data/products";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40, scale: 0.95 },
@@ -123,9 +124,9 @@ export default function WishlistPage() {
       </Pagination>
     </div>
     <div className="justforu">
-        <Titles title={t("wishlist.justForYou")} buttonText={t("wishlist.seeAll")} buttonLink="/shop" buttonColor="transparent" buttonTextColor="black" buttonBorder="1px solid #000" buttonRadius="0px" />
+        <Titles title={t("wishlist.justForYou")} buttonText={t("wishlist.seeAll")} buttonLink="/foryou" buttonColor="transparent" buttonTextColor="black" buttonBorder="1px solid #000" buttonRadius="0px" />
         <div>
-        <Products viewAllLink="/products"/>
+        <Products products={forYou} />
         </div>
     </div>
     </>

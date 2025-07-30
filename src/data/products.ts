@@ -683,4 +683,89 @@ export const bestSelling = [
   reviews: 60,
   category: "Phones"
 }
+];
+
+export const forYou = [
+  {
+    id: 101,
+    image: "/images/headphones.svg",
+    title: "Premium Wireless Headphones",
+    price: 299,
+    oldPrice: 399,
+    discount: 25,
+    reviews: 245,
+    colors: ['#000000', '#FFFFFF', '#SILVER'],
+    category: "HeadPhones"
+  },
+  {
+    id: 102,
+    image: "/images/smartwatch.svg",
+    title: "Smart Watch Pro Max",
+    price: 349,
+    oldPrice: 449,
+    discount: 22,
+    reviews: 189,
+    colors: ['#000000', '#SILVER'],
+    category: "SmartWatches"
+  },
+  {
+    id: 103,
+    image: "/images/laptop.svg",
+    title: "Gaming Laptop RTX",
+    price: 1499,
+    oldPrice: 1799,
+    discount: 17,
+    reviews: 156,
+    category: "Computers"
+  },
+  {
+    id: 104,
+    image: "/images/camera.svg",
+    title: "4K Action Camera",
+    price: 399,
+    oldPrice: 499,
+    discount: 20,
+    reviews: 234,
+    category: "Camera"
+  },
+  {
+    id: 105,
+    image: "/images/tablet.svg",
+    title: "Drawing Tablet Pro",
+    price: 299,
+    oldPrice: 399,
+    discount: 25,
+    reviews: 167,
+    category: "Computers"
+  },
+  {
+    id: 106,
+    image: "/images/keyboard.svg",
+    title: "Mechanical Gaming Keyboard",
+    price: 159,
+    oldPrice: 199,
+    discount: 20,
+    reviews: 203,
+    category: "Computers"
+  },
+  {
+    id: 107,
+    image: "/images/mouse.svg",
+    title: "Wireless Gaming Mouse",
+    price: 79,
+    oldPrice: 99,
+    discount: 20,
+    reviews: 178,
+    category: "Computers"
+  },
+  {
+    id: 108,
+    image: "/images/monitor.svg",
+    title: "Ultra-wide Gaming Monitor",
+    price: 599,
+    oldPrice: 799,
+    discount: 25,
+    reviews: 145,
+    category: "Computers"
+  }
 ]; 
