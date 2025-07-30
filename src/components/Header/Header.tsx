@@ -22,7 +22,7 @@ export default function Header() {
   const { user, isLoggedIn, logout } = useUser();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-
+  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 900 && menuOpen) {
@@ -91,14 +91,51 @@ export default function Header() {
             zIndex: 1,
           }}
         >
-    <select 
-            style={{ marginLeft: 4 }} 
-            value={currentLanguage}
-            onChange={(e) => changeLanguage(e.target.value)}
-          >
-            <option value="en" style={{color: "#000"}}>English</option>
-            <option value="ar" style={{color: "#000"}}>Arabic</option>
-          </select>
+    <div className="relative inline-block">
+      <button
+        className="flex items-center gap-2 text-white hover:text-gray-200 transition-colors"
+        onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+      >
+        <span>{currentLanguage === 'en' ? 'English' : 'العربية'}</span>
+        <svg 
+          className={`w-4 h-4 transition-transform ${isLanguageOpen ? 'rotate-180' : ''}`}
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {isLanguageOpen && (
+        <div 
+          className={`absolute mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 ${currentLanguage === 'ar' ? 'left-0' : 'right-0'}`}
+          role="menu"
+          aria-orientation="vertical"
+        >
+          <div className="py-1" role="none">
+            <button
+              className={`block px-4 py-2 text-sm w-full text-left hover:bg-gray-100 ${currentLanguage === 'en' ? 'text-[#DB4444]' : 'text-gray-700'}`}
+              onClick={() => {
+                changeLanguage('en');
+                setIsLanguageOpen(false);
+              }}
+            >
+              English
+            </button>
+            <button
+              className={`block px-4 py-2 text-sm w-full text-left hover:bg-gray-100 ${currentLanguage === 'ar' ? 'text-[#DB4444]' : 'text-gray-700'}`}
+              onClick={() => {
+                changeLanguage('ar');
+                setIsLanguageOpen(false);
+              }}
+            >
+              العربية
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
         </div>
       </div>
       {/* Lower Header */}
