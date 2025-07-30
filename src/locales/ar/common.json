@@ -88,7 +88,8 @@
     "placeOrder": "تقديم الطلب",
     "orderPlaced": "تم تقديم الطلب",
     "fillRequired": "يرجى ملء جميع الحقول المطلوبة",
-    "pleaseFillInAllRequiredFields": "يرجى ملء جميع الحقول المطلوبة"
+    "pleaseFillInAllRequiredFields": "يرجى ملء جميع الحقول المطلوبة",
+    "yourCartIsEmpty": "العربة فارغة"
   },
   "sign": {
     "loginTitle": "تسجيل الدخول",
@@ -109,7 +110,10 @@
     "signUp": "سجل الآن",
     "alreadyHaveAccount": "لديك حساب بالفعل؟",
     "anError": "حدث خطأ",
-    "fillRequired": "يرجى ملء جميع الحقول المطلوبة"
+    "fillRequired": "يرجى ملء جميع الحقول المطلوبة",
+    "signInWithGoogle": "تسجيل الدخول بالجوجل",
+    "loginSuccess": "تم تسجيل الدخول بنجاح",
+    "loginFailed": "خطأ في تسجيل الدخول"
   },
   "footer": {
     "exclusive": "حصري",
@@ -145,6 +149,8 @@
     "cart": "العربة",
     "account": "الحساب",
     "logout": "تسجيل الخروج",
+    "loggingOut": "جاري تسجيل الخروج...",
+    "redirectingToHome": "جاري التوجيه للصفحة الرئيسية...",
     "myOrders": "طلباتي",
     "myCancellations": "إلغاءاتي",
     "myReviews": "تقييماتي",
@@ -286,6 +292,23 @@
     "wishlist": "المفضلة",
     "user": "المستخدم",
     "saving": "جاري الحفظ...",
-    "changePassword": "تعديل كلمة المرور"
+      "changePassword": "تعديل كلمة المرور",
+    "signInWithGoogle": "تسجيل الدخول بالجوجل"
+  },
+  "product": {
+    "inStock": "في المخزن",
+    "reviews": "150 تقييم",
+    "colors": "الألوان",
+    "size": "المقاس",
+    "buyNow": "شراء الآن",
+    "freeDelivery": "توصيل مجاني",
+    "enterPostalCodeForDeliveryAvailability": "أدخل رمز البريد للتوصيل",
+    "free30DaysDeliveryReturns": "توصيل مجاني لمدة 30 يوم",
+    "details": "التفاصيل",
+    "relatedItems": "المنتجات المتعلقة",
+    "addedToCart": "تمت إضافة المنتج للعربة",
+    "removedFromCart": "تمت إزالة المنتج من العربة",
+    "removedFromWishlist": "تمت إزالة المنتج من المفضلة",
+    "addedToWishlist": "تمت إضافة المنتج للمفضلة"
   }
 }

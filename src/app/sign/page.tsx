@@ -7,12 +7,16 @@ import Input from "@/components/Inputs/Input";
 import { useUser } from "@/context/UserContext";
 import { useToast } from "@/components/Toast/ToastContainer";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
+import Loader from "@/components/Loader/Loader";
 
 export default function SignPage() {
   const { login, register, isLoggedIn, isLoading } = useUser();
   const { showToast } = useToast();
   const router = useRouter();
-  
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -22,6 +26,7 @@ export default function SignPage() {
     phone: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showHomeLoader, setShowHomeLoader] = useState(false);
 
   // Redirect if already logged in
   useEffect(() => {
@@ -56,18 +61,29 @@ export default function SignPage() {
 
     try {
       if (isLogin) {
+        // Validate login fields
+        if (!formData.email || !formData.password) {
+          showToast(t("sign.fillRequired"), "error");
+          setIsSubmitting(false);
+          return;
+        }
+        
         // Login
         const result = await login(formData.email, formData.password);
         if (result.success) {
-          showToast(result.message, "success");
-          router.push("/");
+          showToast(t("sign.loginSuccess"), "success");
+          setShowHomeLoader(true);
+          setTimeout(() => {
+            router.push("/");
+          }, 3000);
         } else {
-          showToast(result.message, "error");
+          showToast(t("sign.loginFailed"), "error");
         }
       } else {
-        // Register
-        if (!formData.firstName || !formData.email || !formData.password) {
-          showToast("Please fill in all required fields", "error");
+        // Register - Validate all required fields
+        if (!formData.firstName || !formData.email || !formData.password || !formData.phone) {
+          showToast(t("sign.fillRequired"), "error");
+          setIsSubmitting(false);
           return;
         }
         
@@ -81,13 +97,16 @@ export default function SignPage() {
         
         if (result.success) {
           showToast(result.message, "success");
-          router.push("/");
+          setShowHomeLoader(true);
+          setTimeout(() => {
+            router.push("/");
+          }, 3000);
         } else {
           showToast(result.message, "error");
         }
       }
     } catch (error) {
-      showToast("An error occurred. Please try again.", "error");
+        showToast(t("sign.anError"), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -115,10 +134,10 @@ export default function SignPage() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <h1 className="font-semibold text-gray-900 mb-2" style={{ fontSize: "36px" }}>
-              {isLogin ? "Login to Exclusive" : "Create Account"}
+              {isLogin ? t("sign.loginTitle") : t("sign.registerTitle")}
             </h1>
             <p className="text-gray-600" style={{ fontSize: "16px" }}  >
-              {isLogin ? "Enter your details below" : "Enter your details below"}
+              {isLogin ? t("sign.desc") : t("sign.desc")}
             </p>
           </div>
 
@@ -128,7 +147,7 @@ export default function SignPage() {
               <>
                 <div>
                   <Input
-                    placeholder="Enter your first name"
+                    placeholder={t("sign.firstName")}
                     value={formData.firstName}
                     onChange={handleInputChange("firstName")}
                     width="100%"
@@ -137,7 +156,7 @@ export default function SignPage() {
                 </div>
                 <div>
                   <Input
-                    placeholder="Enter your last name"
+                    placeholder={t("sign.lastName")}
                     value={formData.lastName}
                     onChange={handleInputChange("lastName")}
                     width="100%"
@@ -146,12 +165,11 @@ export default function SignPage() {
                 </div>
                 <div>
                   <Input
-                    type="tel"
-                    placeholder="Enter your phone number"
-                    value={formData.phone}
-                    onChange={handleInputChange("phone")}
-                    width="100%"
-                    borderBottom="1px solid #e5e7eb"
+                   placeholder={t("sign.phone")}
+                  value={formData.phone}
+                  onChange={handleInputChange("phone")}
+                  width="100%"
+                  borderBottom="1px solid #e5e7eb"
                   />
                 </div>
               </>
@@ -160,7 +178,7 @@ export default function SignPage() {
             <div>
               <Input
                 type="email"
-                placeholder={isLogin ? "Enter your email" : "Enter your email"}
+                placeholder={isLogin ? t("sign.email") : t("sign.email")}
                 value={formData.email}
                 onChange={handleInputChange("email")}
                 width="100%"
@@ -171,7 +189,7 @@ export default function SignPage() {
             <div>
               <Input
                 type="password"
-                placeholder="Enter your password"
+                placeholder={t("sign.password")}
                 value={formData.password}
                 onChange={handleInputChange("password")}
                 width="100%"
@@ -189,7 +207,7 @@ export default function SignPage() {
                     radius="4px" 
                     style={{ width: "40%", padding: "12px" }}
                   >
-                    {isSubmitting ? "Logging in..." : "Login"}
+                    {isSubmitting ? t("sign.loggingIn") : t("sign.login")}
                   </Button>
                   <button
                     type="button"
@@ -197,7 +215,7 @@ export default function SignPage() {
                     style={{ width: "40%", textAlign: "right" }}
                     onClick={() => {}}
                   >
-                    Forgot password?
+                    {t("sign.forgotPassword")}
                   </button>
                 </div>
               ) : (
@@ -207,7 +225,7 @@ export default function SignPage() {
                   radius="4px"
                   style={{ width: "100%", padding: "12px" }}
                 >
-                  {isSubmitting ? "Creating Account..." : "Create Account"}
+                  {isSubmitting ? t("sign.creatingAccount") : t("sign.createAccount")}
                 </Button>
               )}
 
@@ -232,7 +250,7 @@ export default function SignPage() {
                     width={20}
                     height={20}
                   />
-                  Sign up with Google
+                    {t("sign.signUpWithGoogle")}
                 </div>
               </Button>
             )}

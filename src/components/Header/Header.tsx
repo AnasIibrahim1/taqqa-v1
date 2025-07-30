@@ -2,12 +2,14 @@
 import React, { useState, useEffect } from "react";
 import SearchBar from "@/components/SearchBar/SearchBar";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useUser } from "@/context/UserContext";
 import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useLanguage } from "@/context/LanguageContext";
+import Loader from "@/components/Loader/Loader";
 
 const headerHeight = "120px";
 const topBarHeight = "40px";
@@ -23,6 +25,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const router = useRouter();
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 900 && menuOpen) {
@@ -396,29 +400,38 @@ export default function Header() {
                     
                     <div style={{ }}>
                                               <button
-                          onClick={() => {
-                            logout();
+                          onClick={async () => {
+                            setIsLoggingOut(true);
                             setUserDropdownOpen(false);
+                            try {
+                              await logout();
+                              router.push("/");
+                            } catch (error) {
+                              console.error("Logout error:", error);
+                            } finally {
+                              setIsLoggingOut(false);
+                            }
                           }}
+                          disabled={isLoggingOut}
                         style={{
                           display: "flex",
                           alignItems: "center",
                           padding: "8px 16px",
-                          color: "white",
+                          color: isLoggingOut ? "#666" : "white",
                           background: "none",
                           border: "none",
                           width: "100%",
                           textAlign: "left",
                           fontSize: "14px",
-                          cursor: "pointer",
+                          cursor: isLoggingOut ? "not-allowed" : "pointer",
                           transition: "background-color 0.2s"
-                        }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "black"} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}>
+                        }} onMouseEnter={(e) => !isLoggingOut && (e.currentTarget.style.backgroundColor = "black")} onMouseLeave={(e) => !isLoggingOut && (e.currentTarget.style.backgroundColor = "transparent")}>
                         <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "12px" }}>
                           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                           <polyline points="16,17 21,12 16,7"/>
                           <line x1="21" y1="12" x2="9" y2="12"/>
                         </svg>
-                        {t("header.logout")}
+                        {isLoggingOut ? t("header.loggingOut") : t("header.logout")}
                       </button>
                     </div>
                   </div>
@@ -480,25 +493,31 @@ export default function Header() {
                     </span>
                   </div>
                 </Link>
-                <div style={{ position: "relative" }}>
-                <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
+                <Link href="/cart">
+            <div style={{ position: "relative", marginLeft: currentLanguage === 'ar' ? 0 : 16, marginRight: currentLanguage === 'ar' ? 16 : 0 }}>
+              <svg width="30" height="30" fill="none" stroke="#222" strokeWidth="1" viewBox="0 0 24 24">
                 <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
               </svg>
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: -8,
-                      right: -8,
-                      background: "#DB4444",
-                      color: "#fff",
-                      borderRadius: "50%",
-                      padding: "2px 7px",
-                      fontSize: 12,
-                    }}
-                  >
-                    3
-                  </span>
-                </div>
+              <span
+                style={{
+                  position: "absolute",
+                  top: -8,
+                  right: -8,
+                  background: "#DB4444",
+                  color: "#fff",
+                  borderRadius: "50%",
+                  padding: "2px 7px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  minWidth: 18,
+                  textAlign: "center",
+                  zIndex: 5,
+                }}
+              >
+                {cartCount}
+              </span>
+            </div>
+            </Link>
                 {/* Mobile User Profile */}
                 {isLoggedIn && (
                 <div className="user-dropdown" style={{ position: "relative" }}>
@@ -633,29 +652,38 @@ WebkitBackdropFilter: "blur(9.5px)",
                       
                       <div style={{  }}>
                         <button
-                          onClick={() => {
-                            logout();
+                          onClick={async () => {
+                            setIsLoggingOut(true);
                             setUserDropdownOpen(false);
+                            try {
+                              await logout();
+                              router.push("/");
+                            } catch (error) {
+                              console.error("Logout error:", error);
+                            } finally {
+                              setIsLoggingOut(false);
+                            }
                           }}
+                          disabled={isLoggingOut}
                           style={{
                             display: "flex",
                             alignItems: "center",
                             padding: "8px 12px",
-                            color: "white",
+                            color: isLoggingOut ? "#666" : "white",
                             background: "none",
                             border: "none",
                             width: "100%",
                             textAlign: "left",
                             fontSize: "13px",
-                            cursor: "pointer",
+                            cursor: isLoggingOut ? "not-allowed" : "pointer",
                             transition: "background-color 0.2s"
-                          }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "black"} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}>
+                          }} onMouseEnter={(e) => !isLoggingOut && (e.currentTarget.style.backgroundColor = "black")} onMouseLeave={(e) => !isLoggingOut && (e.currentTarget.style.backgroundColor = "transparent")}>
                           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ marginRight: "10px" }}>
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16,17 21,12 16,7"/>
                             <line x1="21" y1="12" x2="9" y2="12"/>
                           </svg>
-                          {t("header.logout")}
+                          {isLoggingOut ? t("header.loggingOut") : t("header.logout")}
                         </button>
                       </div>
                     </div>
@@ -678,7 +706,7 @@ WebkitBackdropFilter: "blur(9.5px)",
             width: 100%;
           }
         }
-        @media (max-width: 960px) {
+        @media (max-width: 1100px) {
           .header-desktop {
             display: none !important;
           }

@@ -87,7 +87,8 @@
     "placeOrder": "Place Order",
     "orderPlaced": "Order placed successfully!",
     "fillRequired": "Please fill in all required fields",
-    "pleaseFillInAllRequiredFields": "Please fill in all required fields"
+    "pleaseFillInAllRequiredFields": "Please fill in all required fields",
+    "yourCartIsEmpty": "Your cart is empty"
   },
   "sign": {
     "loginTitle": "Login to Exclusive",
@@ -108,7 +109,10 @@
     "signUp": "Sign up",
     "alreadyHaveAccount": "Already have account?",
     "anError": "An error occurred. Please try again.",
-    "fillRequired": "Please fill in all required fields"
+    "fillRequired": "Please fill in all required fields",
+    "signInWithGoogle": "Sign in with Google",
+    "loginSuccess": "Login successful",
+    "loginFailed": "Login failed"
   },
   "footer": {
     "exclusive": "Exclusive",
@@ -143,7 +147,9 @@
     "wishlist": "Wishlist",
     "cart": "Cart",
     "account": "Account",
-    "logout": "Logout",
+    "logout": "logout",
+    "loggingOut": "Logging out...",
+    "redirectingToHome": "Redirecting to home...",
     "myOrders": "My Orders",
     "myCancellations": "My Cancellations",
     "myReviews": "My Reviews",
@@ -285,5 +291,21 @@
     "user": "User",
     "saving": "Saving...",
     "changePassword": "Change Password"
+  },
+  "product": {
+    "inStock": "In Stock",
+    "reviews": "150 Reviews",
+    "colors": "Colors",
+    "size": "Size",
+    "buyNow": "Buy Now",
+    "freeDelivery": "Free Delivery",
+    "enterPostalCodeForDeliveryAvailability": "Enter your postal code for Delivery Availability",
+    "free30DaysDeliveryReturns": "Free 30 Days Delivery Returns",
+    "details": "Details",
+    "relatedItems": "Related Items",
+    "addedToCart": "Added to Cart",
+    "removedFromCart": "Removed from Cart",
+    "removedFromWishlist": "Removed from Wishlist",
+    "addedToWishlist": "Added to Wishlist"
   }
 }

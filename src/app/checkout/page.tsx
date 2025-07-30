@@ -71,7 +71,7 @@ export default function CheckoutPage() {
     }
     
     if (cart.length === 0) {
-      alert("Your cart is empty");
+      alert(t("checkout.yourCartIsEmpty"));
       return;
     }
     

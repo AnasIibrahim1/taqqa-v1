@@ -44,7 +44,7 @@ export default function RootLayout({
                   flexDirection: "column", 
                   maxWidth: pathname === '/sign' || pathname === '/about' ? "100%" : 1400, 
                   margin: "0 auto", 
-                  padding: pathname === '/sign' || pathname === '/about' ? "0" : "0 2rem"
+                  padding: pathname === '/sign' || pathname === '/about' || (pathname.startsWith('/product/') && window.innerWidth < 500) ? "0" : "0 2rem"
                 }}>
                   {showLoader && <Loader visible={loading} />}
                   {children}

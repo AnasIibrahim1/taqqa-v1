@@ -24,7 +24,7 @@ export default function AccountPage() {
   const { currentLanguage } = useLanguage();
   const sidebarGroups = [
     {
-      title: t("account.Manage My Account"),
+      title: t("Manage My Account"),
       items: [
         { key: "profile", label: t("account.My Profile") },
         { key: "address", label: t("account.Address Book") },

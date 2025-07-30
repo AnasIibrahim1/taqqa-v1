@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
 import { useCart } from "@/context/CartContext";
@@ -15,7 +15,19 @@ export default function CartPage() {
   const { showToast } = useToast();
   const [coupon, setCoupon] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth < 750);
+    };
+    
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+    
+    return () => window.removeEventListener('resize', checkIsMobile);
+  }, []);
 
   const handleQuantity = (id: number, qty: number) => {
     updateQuantity(id, Math.max(1, qty));
@@ -48,16 +60,49 @@ export default function CartPage() {
         "/cart": t("breadcrumb.cart")
       }} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 24 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f5f5f5', borderRadius: 8, padding: '12px 16px', fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
-          <div style={{ flex: 2 }}>{t("cart.product")}</div>
-          <div style={{ flex: 1, }}>{t("cart.price")}</div>
+        <div style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          justifyContent: 'space-between', 
+          background: '#f5f5f5', 
+          borderRadius: 8, 
+          padding: '12px 16px', 
+          fontWeight: 700, 
+          fontSize: isMobile ? 14 : 16, 
+          marginBottom: 8,
+          flexWrap: isMobile ? 'wrap' : 'nowrap'
+        }}>
+          <div style={{ flex: isMobile ? 1 : 2 }}>{t("cart.product")}</div>
+          <div style={{ flex: 1, display: isMobile ? 'none' : 'block' }}>{t("cart.price")}</div>
           <div style={{ flex: 1, textAlign: 'center' }}>{t("cart.quantity")}</div>
           <div style={{ flex: 1, textAlign: 'center' }}>{t("cart.subtotal")}</div>
         </div>
         {cart.map((item) => (
-          <div key={item.id} style={{ display: 'flex', flex:1, alignItems: 'center', justifyContent: 'space-between', background: '#fff', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.08)', padding: 16, gap: 16, position: 'relative' }}>
-            <div style={{ display: 'flex', alignItems: 'center', flex: 2, position: 'relative' }}>
-              <img src={item.image} alt={item.title} style={{ width: 60, height: 60, borderRadius: 8, objectFit: 'cover' }} />
+          <div key={item.id} style={{ 
+            display: 'flex', 
+            flexDirection: isMobile ? 'column' : 'row',
+            alignItems: isMobile ? 'stretch' : 'center', 
+            justifyContent: 'space-between', 
+            background: '#fff', 
+            borderRadius: 12, 
+            boxShadow: '0 2px 8px rgba(0,0,0,0.08)', 
+            padding: isMobile ? 12 : 16, 
+            gap: isMobile ? 12 : 16, 
+            position: 'relative' 
+          }}>
+            <div style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              flex: isMobile ? 1 : 2, 
+              position: 'relative',
+              flexDirection: isMobile ? 'row' : 'row'
+            }}>
+              <img src={item.image} alt={item.title} style={{ 
+                width: isMobile ? 50 : 60, 
+                height: isMobile ? 50 : 60, 
+                borderRadius: 8, 
+                objectFit: 'cover' 
+              }} />
               <span
                 onClick={() => {
                   removeFromCart(item.id);
@@ -87,50 +132,143 @@ export default function CartPage() {
                 ×
               </span>
               <div>
-                <div style={{ fontWeight: 600, fontSize: 17, marginLeft: currentLanguage === 'ar' ? "0px" : "10px", marginRight : currentLanguage === 'ar' ? "10px" : "0px" }}>{item.title}</div>
+                <div style={{ 
+                  fontWeight: 600, 
+                  fontSize: window.innerWidth < 750 ? 14 : 17, 
+                  marginLeft: currentLanguage === 'ar' ? "0px" : "10px", 
+                  marginRight : currentLanguage === 'ar' ? "10px" : "0px" 
+                }}>{item.title}</div>
+                {window.innerWidth < 750 && (
+                  <div style={{ color: '#DB4444', fontWeight: 700, fontSize: 14, marginTop: 4 }}>
+                    ${item.price}
+                  </div>
+                )}
               </div>
             </div>
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center',  justifyContent: 'center' }}>
-            <div style={{ color: '#DB4444', fontWeight: 700, fontSize: 16 , flex : 1, }}>${item.price}</div>
-
+            <div style={{ 
+              flex: 1, 
+              display: window.innerWidth < 750 ? 'none' : 'flex', 
+              alignItems: 'center',  
+              justifyContent: 'center' 
+            }}>
+              <div style={{ color: '#DB4444', fontWeight: 700, fontSize: 16, flex: 1 }}>${item.price}</div>
             </div>
             
-<div style={{ flex: 1, display: 'flex', alignItems: 'center',  justifyContent: 'center' }}>
-<input
+            <div style={{ 
+              flex: 1, 
+              display: 'flex', 
+              alignItems: 'center',  
+              justifyContent: 'center',
+              flexDirection: window.innerWidth < 750 ? 'row' : 'row',
+              gap: window.innerWidth < 750 ? 8 : 0
+            }}>
+              {window.innerWidth < 750 && <span style={{ fontSize: 12, color: '#666' }}>Qty:</span>}
+              <input
                 type="number"
                 min={1}
                 value={item.quantity}
                 onChange={(e) => handleQuantity(item.id, Number(e.target.value))}
-                style={{ width: 50, textAlign: 'center', border: '1px solid #ccc', borderRadius: 4, padding: 4 }}
+                style={{ 
+                  width: window.innerWidth < 750 ? 40 : 50, 
+                  textAlign: 'center', 
+                  border: '1px solid #ccc', 
+                  borderRadius: 4, 
+                  padding: 4 
+                }}
               />
-</div>
-            <div style={{ flex: 1, textAlign: 'center', fontWeight: 600, fontSize: 16 }}>
+            </div>
+            <div style={{ 
+              flex: 1, 
+              textAlign: 'center', 
+              fontWeight: 600, 
+              fontSize: window.innerWidth < 750 ? 14 : 16 
+            }}>
               ${item.price * item.quantity}
             </div>
           </div>
         ))}
       </div>
-      <div style={{ display: "flex",justifyContent: 'space-between', gap: 16, marginBottom: 32 }}>
-
-        <Button paddingX="6" background="transparent" style={{ fontWeight: 600, width: "15%", color:"black", border: "1px solid rgba(0, 0, 0, 0.5)", borderRadius: 4, padding: 10 }}  onClick={() => router.push("/")}>
+      <div style={{ 
+        display: "flex",
+        flexDirection: window.innerWidth < 750 ? 'column' : 'row',
+        justifyContent: 'space-between', 
+        gap: window.innerWidth < 750 ? 12 : 16, 
+        marginBottom: 32 
+      }}>
+        <Button 
+          paddingX="6" 
+          background="transparent" 
+          style={{ 
+            fontWeight: 600, 
+            width: window.innerWidth < 750 ? "100%" : "15%", 
+            color:"black", 
+            border: "1px solid rgba(0, 0, 0, 0.5)", 
+            borderRadius: 4, 
+            padding: 10 
+          }}  
+          onClick={() => router.push("/")}
+        >
           {t("cart.returnToShop")}
         </Button>
-        <Button paddingX="6" background="transparent" style={{ fontWeight: 600, width: "15%", color:"black", border: "1px solid rgba(0, 0, 0, 0.5)", borderRadius: 4, padding: 4 }} onClick={() => router.back()}>
+        <Button 
+          paddingX="6" 
+          background="transparent" 
+          style={{ 
+            fontWeight: 600, 
+            width: window.innerWidth < 750 ? "100%" : "15%", 
+            color:"black", 
+            border: "1px solid rgba(0, 0, 0, 0.5)", 
+            borderRadius: 4, 
+            padding: 4 
+          }} 
+          onClick={() => router.back()}
+        >
           {t("cart.updateCart")}
         </Button>
       </div>
-      <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 32 }}>
+      <div style={{ 
+        display: "flex", 
+        flexDirection: window.innerWidth < 750 ? 'column' : 'row',
+        gap: window.innerWidth < 750 ? 12 : 12, 
+        alignItems: window.innerWidth < 750 ? 'stretch' : "center", 
+        marginBottom: 32 
+      }}>
         <input
           type="text"
           placeholder={t("cart.couponCode")}
           value={coupon}
           onChange={(e) => setCoupon(e.target.value)}
-          style={{ border: "1px solid #ccc", borderRadius: 4, padding: 10, minWidth: "20%" }}
+          style={{ 
+            border: "1px solid #ccc", 
+            borderRadius: 4, 
+            padding: 10, 
+            minWidth: window.innerWidth < 750 ? "100%" : "20%" 
+          }}
         />
-        <Button paddingX="10" background="#DB4444" style={{ fontWeight:400, width: "15%", color:"white", borderRadius: 4, padding: 10 }} onClick={handleApplyCoupon}>
+        <Button 
+          paddingX="10" 
+          background="#DB4444" 
+          style={{ 
+            fontWeight: 400, 
+            width: window.innerWidth < 750 ? "100%" : "15%", 
+            color: "white", 
+            borderRadius: 4, 
+            padding: 10 
+          }} 
+          onClick={handleApplyCoupon}
+        >
           {t("cart.applyCoupon")}
         </Button>
-        {appliedCoupon && <span style={{ color: "#0a0", fontWeight: 600, marginLeft: 8 }}>{t("cart.couponApplied")}</span>}
+        {appliedCoupon && (
+          <span style={{ 
+            color: "#0a0", 
+            fontWeight: 600, 
+            marginLeft: window.innerWidth < 750 ? 0 : 8,
+            textAlign: window.innerWidth < 750 ? 'center' : 'left'
+          }}>
+            {t("cart.couponApplied")}
+          </span>
+        )}
       </div>    
       <div style={{ maxWidth: 350, marginLeft: "auto", borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: 24, border: "1px solid rgba(0, 0, 0, 0.5)" }}>
         <h3 style={{ fontWeight: 700, fontSize: 20, marginBottom: 18 }}>{t("cart.cartTotal")}</h3>
