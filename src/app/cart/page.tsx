@@ -134,11 +134,11 @@ export default function CartPage() {
               <div>
                 <div style={{ 
                   fontWeight: 600, 
-                  fontSize: window.innerWidth < 750 ? 14 : 17, 
+                  fontSize: isMobile ? 14 : 17, 
                   marginLeft: currentLanguage === 'ar' ? "0px" : "10px", 
                   marginRight : currentLanguage === 'ar' ? "10px" : "0px" 
                 }}>{item.title}</div>
-                {window.innerWidth < 750 && (
+                {isMobile && (
                   <div style={{ color: '#DB4444', fontWeight: 700, fontSize: 14, marginTop: 4 }}>
                     ${item.price}
                   </div>
@@ -147,7 +147,7 @@ export default function CartPage() {
             </div>
             <div style={{ 
               flex: 1, 
-              display: window.innerWidth < 750 ? 'none' : 'flex', 
+              display: isMobile ? 'none' : 'flex', 
               alignItems: 'center',  
               justifyContent: 'center' 
             }}>
@@ -159,17 +159,17 @@ export default function CartPage() {
               display: 'flex', 
               alignItems: 'center',  
               justifyContent: 'center',
-              flexDirection: window.innerWidth < 750 ? 'row' : 'row',
-              gap: window.innerWidth < 750 ? 8 : 0
+              flexDirection: isMobile ? 'row' : 'row',
+              gap: isMobile ? 8 : 0
             }}>
-              {window.innerWidth < 750 && <span style={{ fontSize: 12, color: '#666' }}>Qty:</span>}
+              {isMobile && <span style={{ fontSize: 12, color: '#666' }}>Qty:</span>}
               <input
                 type="number"
                 min={1}
                 value={item.quantity}
                 onChange={(e) => handleQuantity(item.id, Number(e.target.value))}
                 style={{ 
-                  width: window.innerWidth < 750 ? 40 : 50, 
+                  width: isMobile ? 40 : 50, 
                   textAlign: 'center', 
                   border: '1px solid #ccc', 
                   borderRadius: 4, 
@@ -181,7 +181,7 @@ export default function CartPage() {
               flex: 1, 
               textAlign: 'center', 
               fontWeight: 600, 
-              fontSize: window.innerWidth < 750 ? 14 : 16 
+              fontSize: isMobile ? 14 : 16 
             }}>
               ${item.price * item.quantity}
             </div>
@@ -190,9 +190,9 @@ export default function CartPage() {
       </div>
       <div style={{ 
         display: "flex",
-        flexDirection: window.innerWidth < 750 ? 'column' : 'row',
+        flexDirection: isMobile ? 'column' : 'row',
         justifyContent: 'space-between', 
-        gap: window.innerWidth < 750 ? 12 : 16, 
+        gap: isMobile ? 12 : 16, 
         marginBottom: 32 
       }}>
         <Button 
@@ -200,7 +200,7 @@ export default function CartPage() {
           background="transparent" 
           style={{ 
             fontWeight: 600, 
-            width: window.innerWidth < 750 ? "100%" : "15%", 
+            width: isMobile ? "100%" : "15%", 
             color:"black", 
             border: "1px solid rgba(0, 0, 0, 0.5)", 
             borderRadius: 4, 
@@ -215,7 +215,7 @@ export default function CartPage() {
           background="transparent" 
           style={{ 
             fontWeight: 600, 
-            width: window.innerWidth < 750 ? "100%" : "15%", 
+            width: isMobile ? "100%" : "15%", 
             color:"black", 
             border: "1px solid rgba(0, 0, 0, 0.5)", 
             borderRadius: 4, 
@@ -228,9 +228,9 @@ export default function CartPage() {
       </div>
       <div style={{ 
         display: "flex", 
-        flexDirection: window.innerWidth < 750 ? 'column' : 'row',
-        gap: window.innerWidth < 750 ? 12 : 12, 
-        alignItems: window.innerWidth < 750 ? 'stretch' : "center", 
+        flexDirection: isMobile ? 'column' : 'row',
+        gap: isMobile ? 12 : 12, 
+        alignItems: isMobile ? 'stretch' : "center", 
         marginBottom: 32 
       }}>
         <input
@@ -242,7 +242,7 @@ export default function CartPage() {
             border: "1px solid #ccc", 
             borderRadius: 4, 
             padding: 10, 
-            minWidth: window.innerWidth < 750 ? "100%" : "20%" 
+            minWidth: isMobile ? "100%" : "20%" 
           }}
         />
         <Button 
@@ -250,7 +250,7 @@ export default function CartPage() {
           background="#DB4444" 
           style={{ 
             fontWeight: 400, 
-            width: window.innerWidth < 750 ? "100%" : "15%", 
+            width: isMobile ? "100%" : "15%", 
             color: "white", 
             borderRadius: 4, 
             padding: 10 
@@ -263,8 +263,8 @@ export default function CartPage() {
           <span style={{ 
             color: "#0a0", 
             fontWeight: 600, 
-            marginLeft: window.innerWidth < 750 ? 0 : 8,
-            textAlign: window.innerWidth < 750 ? 'center' : 'left'
+            marginLeft: isMobile ? 0 : 8,
+            textAlign: isMobile ? 'center' : 'left'
           }}>
             {t("cart.couponApplied")}
           </span>
