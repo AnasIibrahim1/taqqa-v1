@@ -56,7 +56,9 @@
     "addToCart": "Add to Cart",
     "addedToCart": "Added to Cart",
     "removedFromCart": "removed from cart",
-    "removedFromWishlist": "removed from wishlist"
+    "removedFromWishlist": "removed from wishlist",
+    "cartEmpty": "Your cart is empty",
+    "invalidCouponCode": "Invalid coupon code"
   },
   "checkout": {
     "checkout": "CheckOut",

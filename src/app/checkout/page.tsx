@@ -14,6 +14,14 @@ export default function CheckoutPage() {
   const { cart, removeFromCart } = useCart();
   const router = useRouter();
   
+  // Redirect to cart if cart is empty
+  React.useEffect(() => {
+    if (cart.length === 0) {
+      router.push("/cart");
+      return;
+    }
+  }, [cart.length, router]);
+  
   // Form state
   const [formData, setFormData] = useState({
     firstName: "",
@@ -71,22 +79,19 @@ export default function CheckoutPage() {
     // Here you would typically send the order to your backend
   };
 
-  if (cart.length === 0) {
-    return (
-      <div style={{ width: "100%", margin: "40px auto", textAlign: "center" }}>
-        <Breadcrumb customNames={{
-          "/": t("breadcrumb.cart"),
-            "/checkout": t("breadcrumb.checkout")
-        }} />
-        <div style={{ marginTop: "100px" }}>
-          <h2 style={{ fontSize: "2rem", marginBottom: "1rem" }}>Your cart is empty</h2>
-          <p style={{ color: "#666", marginBottom: "2rem" }}>Add some products to your cart to proceed with checkout</p>
-          <Button paddingX="8" background="#DB4444" style={{ fontSize: 17 }} onClick={() => router.push("/")}>
-            Continue Shopping
-          </Button>
-        </div>
-      </div>
-    );
+  // Show loading or redirect if cart is empty
+  const [isValidAccess, setIsValidAccess] = React.useState(false);
+  
+  React.useEffect(() => {
+    if (cart.length > 0) {
+      setIsValidAccess(true);
+    } else {
+      router.push("/cart");
+    }
+  }, [cart.length, router]);
+  
+  if (!isValidAccess) {
+    return null; // Don't render anything while redirecting
   }
 
   return (

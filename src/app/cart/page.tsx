@@ -26,11 +26,17 @@ export default function CartPage() {
   const total = subtotal + shipping;
 
   const handleApplyCoupon = () => {
+    if (cart.length === 0) {
+      showToast(t("cart.cartEmpty"), "error");
+      return;
+    }
+    
     if (coupon.trim().toLowerCase() === "save10") {
       setAppliedCoupon("save10");
+      showToast(t("cart.couponApplied"), "success");
     } else {
       setAppliedCoupon(null);
-      alert("Invalid coupon code");
+      showToast(t("cart.invalidCouponCode"), "error");
     }
   };
 
@@ -140,7 +146,22 @@ export default function CartPage() {
           <span>{t("cart.total")}</span>
           <span>${discountedTotal.toFixed(2)}</span>
         </div>
-        <Button paddingX="8" background="#DB4444" style={{ width: "100%", fontSize: 17 }} onClick={() => router.push("/checkout")}>
+        <Button 
+          paddingX="8" 
+          background={cart.length > 0 ? "#DB4444" : "#ccc"} 
+          style={{ 
+            width: "100%", 
+            fontSize: 17,
+            cursor: cart.length > 0 ? "pointer" : "not-allowed"
+          }} 
+          onClick={() => {
+            if (cart.length > 0) {
+              router.push("/checkout");
+            } else {
+              showToast(t("cart.cartEmpty"), "error");
+            }
+          }}
+        >
           {t("cart.proceedToCheckout")}
         </Button>
       </div>

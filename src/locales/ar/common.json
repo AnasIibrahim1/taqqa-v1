@@ -57,7 +57,9 @@
     "addedToCart": "تمت إضافة المنتج للعربة",
     "removedFromCart": "تمت إزالة المنتج من العربة",
     "removedFromWishlist": "تمت إزالة المنتج من المفضلة",
-    "removeFromWishlist": "إزالة من المفضلة"
+    "removeFromWishlist": "إزالة من المفضلة",
+    "cartEmpty": "العربة فارغة",
+    "invalidCouponCode": "كود الخصم غير صالح"
   },
   "checkout": {
     "checkout": "إتمام الطلب",
