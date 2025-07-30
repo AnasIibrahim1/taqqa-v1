@@ -230,7 +230,9 @@
   },
   "breadcrumb": {
     "home": "Home",
-    "about": "About Us"
+    "about": "About Us",
+    "cart": "Shopping Cart",
+    "checkout": "Checkout"
   }
 
 }
