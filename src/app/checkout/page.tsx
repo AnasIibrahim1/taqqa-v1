@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
 import { useCart } from "@/context/CartContext";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function CheckoutPage() {
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
   const { cart, removeFromCart } = useCart();
   const router = useRouter();
   
@@ -54,7 +58,7 @@ export default function CheckoutPage() {
     const missingFields = requiredFields.filter(field => !formData[field as keyof typeof formData]);
     
     if (missingFields.length > 0) {
-      alert("Please fill in all required fields");
+      alert(t("checkout.pleaseFillInAllRequiredFields"));
       return;
     }
     
@@ -71,7 +75,8 @@ export default function CheckoutPage() {
     return (
       <div style={{ width: "100%", margin: "40px auto", textAlign: "center" }}>
         <Breadcrumb customNames={{
-          "/checkout": "CheckOut"
+          "/": t("breadcrumb.cart"),
+            "/checkout": t("breadcrumb.checkout")
         }} />
         <div style={{ marginTop: "100px" }}>
           <h2 style={{ fontSize: "2rem", marginBottom: "1rem" }}>Your cart is empty</h2>
@@ -87,19 +92,19 @@ export default function CheckoutPage() {
   return (
     <div style={{ width: "100%", margin: "40px auto" }}>
       <Breadcrumb customNames={{
-        "/": "Shopping Cart",
-        "/checkout": "CheckOut"
+        "/": t("breadcrumb.cart"),
+          "/checkout": t("breadcrumb.checkout")
       }} />
       <div style={{ display: "flex", gap: 32, marginTop: 32 }}>
         {/* Left Section - Billing Details */}
         <div style={{ flex: 2 }}>
-          <h2 style={{ fontSize: "2rem", fontWeight: "semibold", marginBottom: "2rem" }}>Billing Details</h2>
+          <h2 style={{ fontSize: "2rem", fontWeight: "semibold", marginBottom: "2rem" }}>{t("checkout.billingDetails")}</h2>
           
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ display: "flex", gap: 16 }}>
               <div style={{ flex: 1 }}>
                 <label style={{ display: "block", color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                  First Name <span style={{ color: "red" }}>*</span>
+                  {t("checkout.firstName")} <span style={{ color: "red" }}>*</span>
                 </label>
                 <input
                   type="text"
@@ -119,7 +124,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block",  color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                Company Name
+                {t("checkout.companyName")}
               </label>
               <input
                 type="text"
@@ -137,7 +142,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block", color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                Street Address <span style={{ color: "red" }}>*</span>
+                {t("checkout.streetAddress")} <span style={{ color: "red" }}>*</span>
               </label>
               <input
                 type="text"
@@ -156,7 +161,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block", color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                Apartment, floor, etc. (optional)
+                {t("checkout.apartment")}
               </label>
               <input
                 type="text"
@@ -174,7 +179,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block", color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                Town/City <span style={{ color: "red" }}>*</span>
+                {t("checkout.town")} <span style={{ color: "red" }}>*</span>
               </label>
               <input
                 type="text"
@@ -193,7 +198,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block", color: "gray", marginBottom: 8, fontWeight: 600 }}>
-                Phone Number <span style={{ color: "red" }}>*</span>
+                {t("checkout.phone")} <span style={{ color: "red" }}>*</span>
               </label>
               <input
                 type="tel"
@@ -212,7 +217,7 @@ export default function CheckoutPage() {
 
             <div>
               <label style={{ display: "block", color: "gray",  marginBottom: 8, fontWeight: 600 }}>
-                Email Address <span style={{ color: "red" }}>*</span>
+                {t("checkout.email")} <span style={{ color: "red" }}>*</span>
               </label>
               <input
                 type="email"
@@ -241,7 +246,7 @@ export default function CheckoutPage() {
                 }}
               />
               <span style={{ fontSize: 16 }}>
-                Save this information for faster check-out next time
+                {t("checkout.saveInfo")}
               </span>
             </div>
           </div>
@@ -274,23 +279,23 @@ export default function CheckoutPage() {
             {/* Order Summary */}
             <div style={{ marginBottom: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span>Subtotal:</span>
+                <span>{t("checkout.subtotal")}:</span>
                 <span>${subtotal.toFixed(2)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <span>Shipping:</span>
+                  <span>{t("checkout.shipping")}:</span>
                 <span>Free</span>
               </div>
               <hr style={{ margin: "12px 0", border: "none", borderTop: "1px solid #eee" }} />
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16 }}>
-                <span>Total:</span>
+                <span>{t("checkout.total")}:</span>
                 <span>${discountedTotal.toFixed(2)}</span>
               </div>
             </div>
 
             {/* Payment Methods */}
             <div style={{ marginBottom: 20 }}>
-              <h4 style={{ fontWeight: 600, marginBottom: 12 }}>Payment Method</h4>
+              <h4 style={{ fontWeight: 600, marginBottom: 12 }}>{t("checkout.paymentMethod")}</h4>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
                   <input
@@ -305,7 +310,7 @@ export default function CheckoutPage() {
                       accentColor: "#DB4444" 
                     }}
                   />
-                  <span>Bank</span>
+                  <span>{t("checkout.bank")}</span>
                   <div style={{ display: "flex", gap: 8, marginLeft: "auto" }}>
                     <img src="/icons/social/bkash.png" alt="bKash" style={{ height: 20, objectFit: "contain" }} />
                     <img src="/icons/social/visa.png" alt="Visa" style={{ height: 20, objectFit: "contain" }} />
@@ -326,7 +331,7 @@ export default function CheckoutPage() {
                       accentColor: "#DB4444" 
                     }}
                   />
-                  <span>Cash on delivery</span>
+                  <span>{t("checkout.cashOnDelivery")}</span>
                 </label>
               </div>
             </div>
@@ -336,7 +341,7 @@ export default function CheckoutPage() {
               <div style={{ display: "flex", gap: 8 }}>
                 <input
                   type="text"
-                  placeholder="Coupon Code"
+                  placeholder={t("checkout.couponCode")}
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
                   style={{
@@ -360,12 +365,12 @@ export default function CheckoutPage() {
                   }} 
                   onClick={handleApplyCoupon}
                 >
-                  Apply Coupon
+                  {t("checkout.applyCoupon")}
                 </Button>
               </div>
               {appliedCoupon && (
                 <div style={{ color: "#0a0", fontWeight: 600, fontSize: 14, marginTop: 8 }}>
-                  Coupon Applied!
+                  {t("checkout.couponApplied")}
                 </div>
               )}
             </div>
@@ -386,7 +391,7 @@ export default function CheckoutPage() {
               }} 
               onClick={handlePlaceOrder}
             >
-              Place Order
+              {t("checkout.placeOrder")}
             </Button>
           </div>
         </div>

@@ -82,7 +82,8 @@
     "couponApplied": "Coupon Applied!",
     "placeOrder": "Place Order",
     "orderPlaced": "Order placed successfully!",
-    "fillRequired": "Please fill in all required fields"
+    "fillRequired": "Please fill in all required fields",
+    "pleaseFillInAllRequiredFields": "Please fill in all required fields"
   },
   "sign": {
     "loginTitle": "Login to Exclusive",
