@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import Pagination from "@/components/Pagination/Pagination";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -10,6 +10,14 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function AboutPage() {
   const { t } = useTranslation();
   const { currentLanguage, changeLanguage } = useLanguage();
+  const [windowWidth, setWindowWidth] = useState(0);
+
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    handleResize(); // Set initial width
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   const stats = [
     {
       icon: (
@@ -128,14 +136,20 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white py-16 w-full">
-      <div className="mx-auto" style={{paddingLeft: currentLanguage === 'ar' ? "0" : "9rem", paddingRight: currentLanguage === 'ar' ? "9rem" : "0"}}>
+      <div className="mx-auto" style={{
+        paddingLeft: windowWidth < 750 ? "10px" : (currentLanguage === 'ar' ? "0" : "9rem"), 
+        paddingRight: windowWidth < 750 ? "10px" : (currentLanguage === 'ar' ? "9rem" : "0")
+      }}>
         <Breadcrumb customNames={{
           "/about": t("breadcrumb.about")
         }} />
 
         {/* Our Story Section */}
-        <div className="flex flex-row w-full justify-between" style={{margin: "100px auto"}}>
-          <div className="space-y-6 flex flex-col justify-center" style={{width: "40%"}}>
+        <div className="flex flex-row w-full justify-between" style={{
+          flexDirection: windowWidth < 600 ? "column" : "row",
+          marginBottom: "56px"
+        }}>
+          <div className="space-y-6 flex flex-col justify-center" style={{width: windowWidth < 600 ? "100%" : "40%", margin: windowWidth < 600 ? "20px 0" : "0"}}>
             <h1 className=" font-bold text-gray-900 mb-6" style={{fontSize: "54px"}}>{t("about.ourStory")}</h1>
             <div className="space-y-4 text-black leading-relaxed">
               <p>
@@ -146,18 +160,21 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="w-full" style={{width: "50%"}}>
+          <div className="w-full" style={{width: windowWidth < 600 ? "100%" : "50%"}}>
               <img
                 src="/images/about.jpg"
                 alt="Our Story"
                 className="w-full h-full object-cover shadow-lg"
-                style={{objectFit: "cover", borderRadius: "10px 0px 0px 10px"}}
+                style={{objectFit: "cover", borderRadius: windowWidth < 600 ? "10px 10px 10px 10px" : "10px 0px 0px 10px"}}
               />
           </div>
         </div>
 
         {/* Statistics Section */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
+        <div className="grid lg:grid-cols-4 sm:grid-cols-2 gap-6 mb-20" style={{
+          paddingRight: windowWidth < 750 ? "0" : (currentLanguage === 'ar' ? "0" : "9rem"), 
+          paddingLeft: windowWidth < 750 ? "0" : (currentLanguage === 'ar' ? "9rem" : "0")
+        }}>
           {stats.map((stat, index) => (
             <div
               key={index}
@@ -181,12 +198,23 @@ export default function AboutPage() {
         </div>
 
         {/* Team Section */}
-        <div className="mb-20 flex flex-row justify-between w-full" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
+        <div className="mb-20 flex flex-row justify-between w-full" style={{ paddingLeft: windowWidth < 750 ? "0" : (currentLanguage === 'ar' ? "9rem" : "0")}}>
           <Pagination showArrows={false} pageSize={4}>
             {team.map((member, index) => (
               <div key={index} className="text-center">
-                <div className=" bg-gray-200 flex justify-end items-end" style={{ width: "370px", height: "430px"}}>
-                  <img src={member.image} alt={member.name} className="mx-auto overflow-hidden" style={{ width: "200px", height: "auto", objectFit: "cover"}} />
+                <div className="bg-gray-200 flex justify-center items-center" style={{ 
+                  width: windowWidth < 500 ? "100%" : "370px", 
+                  height: windowWidth < 500 ? "auto" : "430px",
+                }}>
+                  <img 
+                    src={member.image} 
+                    alt={member.name} 
+                    className=" object-cover"
+                    style={{
+                      maxWidth: windowWidth < 500 ? "95%" : "100%",
+                      maxHeight: windowWidth < 500 ? "95%" : "100%"
+                    }}
+                  />
                 </div>
                 <h3 className=" font-semibold text-gray-900 mb-2 mt-5" style={{fontSize: "32px", textAlign: "left"}}>{member.name}</h3>
                 <p className="text-gray-600 mb-4" style={{textAlign: "left"}}>{member.position}</p>
@@ -208,7 +236,10 @@ export default function AboutPage() {
         </div>
 
         {/* Features Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 m-auto" style={{
+          paddingRight: windowWidth < 750 ? "0" : (currentLanguage === 'ar' ? "0" : "9rem"),
+          paddingLeft: windowWidth < 750 ? "0" : (currentLanguage === 'ar' ? "9rem" : "0")
+        }}>
           {features.map((feature, index) => (
             <div key={index} className="text-center">
               <div className={`flex justify-between mb-4 text-white p-3 rounded-lg bg-[#C1C1C1] w-fit mx-auto group-hover:bg-[#E67C7C] transition-all duration-500`} style={{borderRadius: "50%"}}>
