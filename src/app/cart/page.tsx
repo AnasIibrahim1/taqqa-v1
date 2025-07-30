@@ -55,12 +55,13 @@ export default function CartPage() {
               <span
                 onClick={() => {
                   removeFromCart(item.id);
-                  showToast(`${item.title} removed from cart!`, "info");
+                  showToast(`${item.title} ${t("cart.removedFromCart")}`, "info");
                 }}
                 style={{
                   position: 'absolute',
-                  top: 2,
-                  left: 2,
+                  top: -15,
+                  left: currentLanguage === 'ar' ? "auto" : 2,
+                  right: currentLanguage === 'ar' ? 2 : "auto",
                   width: 22,
                   height: 22,
                   background: '#DB4444',

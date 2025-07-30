@@ -54,7 +54,9 @@
     "total": "Total",
     "proceedToCheckout": "Proceed to Checkout",
     "addToCart": "Add to Cart",
-    "addedToCart": "Added to Cart"
+    "addedToCart": "Added to Cart",
+    "removedFromCart": "removed from cart",
+    "removedFromWishlist": "removed from wishlist"
   },
   "checkout": {
     "checkout": "CheckOut",
@@ -173,7 +175,11 @@
     "seeAll": "See All",
     "empty": "Wishlist is empty",
     "emptyDesc": "Add some products to your wishlist to see them here",
-    "addToWishlist": "Added to Wishlist"
+    "addToWishlist": "Added to Wishlist",
+    "emptyWishlist": "Your Wishlist is Empty",
+    "emptyWishlistDesc": "Start adding products to your wishlist by clicking the heart icon on any product.",
+    "myWishlist": "My Wishlist",
+    "allItemsAddedToCart": "All items added to cart"
   },
   "contact": {
     "contactUs": "Contact Us",
@@ -233,7 +239,8 @@
     "home": "Home",
     "about": "About Us",
     "cart": "Shopping Cart",
-    "checkout": "Checkout"
+      "checkout": "Checkout",
+    "wishlist": "Wishlist"
   }
 
 }

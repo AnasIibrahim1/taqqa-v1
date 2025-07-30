@@ -54,8 +54,10 @@
     "total": "الإجمالي",
     "proceedToCheckout": "إتمام الطلب",
     "addToCart": "إضافة للعربة",
-    "addedToCart": "تمت إضافة المنتج للعربة"
-
+    "addedToCart": "تمت إضافة المنتج للعربة",
+    "removedFromCart": "تمت إزالة المنتج من العربة",
+    "removedFromWishlist": "تمت إزالة المنتج من المفضلة",
+    "removeFromWishlist": "إزالة من المفضلة"
   },
   "checkout": {
     "checkout": "إتمام الطلب",
@@ -174,7 +176,12 @@
     "seeAll": "عرض الكل",
     "empty": "فارغة",
     "emptyDesc": "لم تقم بإضافة أي منتجات للمفضلة بعد",
-    "addToWishlist": "تمت إضافة المنتج للمفضلة"
+    "addToWishlist": "تمت إضافة المنتج للمفضلة",
+    "emptyWishlist": "لا يوجد منتجات في المفضلة",
+    "emptyWishlistDesc": "أضف منتجات للمفضلة بالنقر على زر المفضلة على أي منتج",
+    "myWishlist": "مفضلتي",
+    "allItemsAddedToCart": "تمت إضافة كل المنتجات للعربة",
+    "removedFromWishlist": "تمت إزالة المنتج من المفضلة"
   },
   "contact": {
     "contactUs": "اتصل بنا",
@@ -234,6 +241,7 @@
     "home": "الرئيسية",
     "about": "من نحن",
     "cart": "عربة التسوق",
-    "checkout": "إتمام الطلب"
+    "checkout": "إتمام الطلب",
+    "wishlist": "المفضلة"
   }
 }

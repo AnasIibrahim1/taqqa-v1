@@ -10,6 +10,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import Titles from "@/components/Titles/Titles";
 import Products from "@/components/Products/Products";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40, scale: 0.95 },
@@ -21,7 +23,8 @@ export default function WishlistPage() {
   const { wishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { addToCart } = useCart();
   const { showToast } = useToast();
-
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
   if (wishlist.length === 0) {
     return (
       <div style={{ 
@@ -34,10 +37,10 @@ export default function WishlistPage() {
       }}>
         <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>💔</div>
         <h1 style={{ fontSize: "2rem", fontWeight: "bold", marginBottom: "1rem", color: "#333" }}>
-          Your Wishlist is Empty
+          {t("wishlist.emptyWishlist")}
         </h1>
         <p style={{ fontSize: "1.1rem", color: "#666", marginBottom: "2rem", maxWidth: "400px" }}>
-          Start adding products to your wishlist by clicking the heart icon on any product.
+          {t("wishlist.emptyWishlistDesc")}
         </p>
         <Link 
           href="/" 
@@ -54,7 +57,7 @@ export default function WishlistPage() {
           onMouseEnter={(e) => e.currentTarget.style.background = "#b91c1c"}
           onMouseLeave={(e) => e.currentTarget.style.background = "#DB4444"}
         >
-          Continue Shopping
+          {t("wishlist.continueShopping")}
         </Link>
       </div>
     );
@@ -82,10 +85,23 @@ export default function WishlistPage() {
     <div style={{ padding: "2rem 0" }}>
       <div style={{ marginBottom: "2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <h1 style={{ fontSize: "20px", marginBottom: "0.5rem", color: "#333" }}>
-          My Wishlist ({wishlist.length})
+          {t("wishlist.myWishlist")} ({wishlist.length})
         </h1>
-        <Link href="/shop">
-          <button style={{
+        <button 
+          onClick={() => {
+            wishlist.forEach((item) => {
+              addToCart({
+                id: item.id,
+                title: item.title,
+                image: item.image,
+                price: item.price,
+                quantity: 1,
+              });
+              removeFromWishlist(item.id);
+            });
+            showToast(t("wishlist.allItemsAddedToCart"), "success");
+          }}
+          style={{
             padding: '8px 16px',
             backgroundColor: "transparent",
             color: "black",
@@ -98,17 +114,16 @@ export default function WishlistPage() {
             width: '150px',
             height: '40px',
           }}
-          >
-            Move all to Bag
-          </button>
-        </Link>
+        >
+          {t("wishlist.moveAllToBag")}
+        </button>
       </div>
       <Pagination pageSize={5}>
         {wishlistItems}
       </Pagination>
     </div>
     <div className="justforu">
-        <Titles title="Just For You" buttonText="See All" buttonLink="/shop" buttonColor="transparent" buttonTextColor="black" buttonBorder="1px solid #000" buttonRadius="0px" />
+        <Titles title={t("wishlist.justForYou")} buttonText={t("wishlist.seeAll")} buttonLink="/shop" buttonColor="transparent" buttonTextColor="black" buttonBorder="1px solid #000" buttonRadius="0px" />
         <div>
         <Products/>
         </div>

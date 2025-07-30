@@ -96,7 +96,7 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           e.stopPropagation();
           if (isInWishlist(product.id)) {
             removeFromWishlist(product.id);
-            showToast(`${product.title} removed from wishlist!`, "info");
+            showToast(`${product.title} ${t("wishlist.removedFromWishlist")}`, "info");
           } else {
             addToWishlist({
               id: product.id,
@@ -186,28 +186,27 @@ export default function ProductCard({ product, hovered, setHovered, onAddToCart 
           <span style={{ color: "#888", fontSize: 14, fontWeight: 600 }}>({product.reviews})</span>
         </div>
         {/* Show color circles if product.colors exists */}
-        {product.colors && product.colors.length > 0 && (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
-            {product.colors.map((color, idx) => (
-              <span
-                key={color + idx}
-                style={{
-                  width: 20,
-                  height: 20,
-                  borderRadius: "50%",
-                  background: color,
-                  border: "2px solid #eee",
-                  display: "inline-block",
-                  boxShadow: "0 1px 3px rgba(0,0,0,0.07)",
-                  outline: selectedColor === idx ? "1px solid black" : "none",
-                  outlineOffset: 1,
-                  cursor: "pointer",
-                }}
-                onClick={() => setSelectedColor(idx)}
-              />
-            ))}
-          </div>
-        )}
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, height: 24, visibility: product.colors && product.colors.length > 0 ? "visible" : "hidden" }}>
+          {(product.colors || []).map((color, idx) => (
+            <span
+              key={color + idx}
+              style={{
+                width: 20,
+                height: 20,
+                borderRadius: "50%",
+                background: color,
+                border: "2px solid #eee",
+                display: "inline-block", 
+                boxShadow: "0 1px 3px rgba(0,0,0,0.07)",
+                outline: selectedColor === idx ? "1px solid black" : "none",
+                outlineOffset: 1,
+                cursor: "pointer",
+                flexShrink: 0
+              }}
+              onClick={() => setSelectedColor(idx)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
