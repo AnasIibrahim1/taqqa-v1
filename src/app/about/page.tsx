@@ -4,8 +4,12 @@
 import React from "react";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import Pagination from "@/components/Pagination/Pagination";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutPage() {
+  const { t } = useTranslation();
+  const { currentLanguage, changeLanguage } = useLanguage();
   const stats = [
     {
       icon: (
@@ -15,7 +19,7 @@ export default function AboutPage() {
         </svg>
       ),
       number: "10.5k",
-      text: "Sellers active our site"
+      text: t("about.sellersActive")
     },
     {
       icon: (
@@ -24,7 +28,7 @@ export default function AboutPage() {
         </svg>
       ),
       number: "33k",
-      text: "Monthly Product Sale",
+      text: t("about.monthlySale"),
       highlight: true
     },
     {
@@ -37,7 +41,7 @@ export default function AboutPage() {
         </svg>
       ),
       number: "45.5k",
-      text: "Customer active in our site"
+      text: t("about.customerActive")
     },
     {
       icon: (
@@ -46,7 +50,7 @@ export default function AboutPage() {
         </svg>
       ),
       number: "25k",
-      text: "Annual gross sale in our site"
+      text: t("about.annualGross")
     }
   ];
 
@@ -97,8 +101,8 @@ export default function AboutPage() {
           <circle cx="16.5" cy="16.5" r="2.5"/>
         </svg>
       ),
-      title: "Free and Fast Delivery",
-      description: "Free delivery for all orders over $140"
+      title: t("about.freeAndFastDelivery"),
+      description: t("about.freeDeliveryDesc")
     },
     {
       icon: (
@@ -107,8 +111,8 @@ export default function AboutPage() {
           <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
         </svg>
       ),
-      title: "24/7 Customer Service",
-      description: "Friendly 24/7 customer support"
+      title: t("about.customerService"),
+      description: t("about.customerServiceDesc")
     },
     {
       icon: (
@@ -117,28 +121,28 @@ export default function AboutPage() {
           <path d="M9 12l2 2 4-4"/>
         </svg>
       ),
-      title: "Money Back Guarantee",
-      description: "We return money within 30 days"
+      title: t("about.moneyBack"),
+      description: t("about.moneyBackDesc")
     }
   ];
 
   return (
     <div className="bg-white py-16 w-full">
-      <div className="mx-auto" style={{paddingLeft: "9rem"}}>
+      <div className="mx-auto" style={{paddingLeft: currentLanguage === 'ar' ? "0" : "9rem", paddingRight: currentLanguage === 'ar' ? "9rem" : "0"}}>
         <Breadcrumb customNames={{
-          "/about": "About Us"
+          "/about": t("breadcrumb.about")
         }} />
 
         {/* Our Story Section */}
         <div className="flex flex-row w-full justify-between" style={{margin: "100px auto"}}>
           <div className="space-y-6 flex flex-col justify-center" style={{width: "40%"}}>
-            <h1 className=" font-bold text-gray-900 mb-6" style={{fontSize: "54px"}}>Our Story</h1>
+            <h1 className=" font-bold text-gray-900 mb-6" style={{fontSize: "54px"}}>{t("about.ourStory")}</h1>
             <div className="space-y-4 text-black leading-relaxed">
               <p>
-                Launched in 2015, Exclusive is South Asia&apos;s premier online shopping marketplace with an active presence in Bangladesh. Supported by wide range of tailored marketing, data and service solutions, Exclusive has 10,500 sellers and 300 brands and serves 3 millions customers across the region.
+                {t("about.launchedIn2015")}
               </p>
               <p>
-                Exclusive has more than 1 Million products to offer, growing at a very fast. Exclusive offers a diverse assortment in categories ranging from consumer.
+                {t("about.exclusiveHasMoreThan1MillionProducts")}
               </p>
             </div>
           </div>
@@ -153,7 +157,7 @@ export default function AboutPage() {
         </div>
 
         {/* Statistics Section */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20" style={{paddingRight:"9rem"}}>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
           {stats.map((stat, index) => (
             <div
               key={index}
@@ -177,7 +181,7 @@ export default function AboutPage() {
         </div>
 
         {/* Team Section */}
-        <div className="mb-20 flex flex-row justify-between w-full" style={{paddingRight:"9rem"}}>
+        <div className="mb-20 flex flex-row justify-between w-full" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
           <Pagination showArrows={false} pageSize={4}>
             {team.map((member, index) => (
               <div key={index} className="text-center">
@@ -204,7 +208,7 @@ export default function AboutPage() {
         </div>
 
         {/* Features Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8" style={{paddingRight:"9rem"}}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8" style={{paddingRight: currentLanguage === 'ar' ? "0" : "9rem", paddingLeft: currentLanguage === 'ar' ? "9rem" : "0"}}>
           {features.map((feature, index) => (
             <div key={index} className="text-center">
               <div className={`flex justify-between mb-4 text-white p-3 rounded-lg bg-[#C1C1C1] w-fit mx-auto group-hover:bg-[#E67C7C] transition-all duration-500`} style={{borderRadius: "50%"}}>
