@@ -94,7 +94,7 @@ export default function Sidebar() {
                   <ul className="ml-5 mt-1 space-y-1">
                     {cat.subcategories.map((sub) => (
                       <li key={sub}>
-                        <button className="w-full text-left px-2 py-1 rounded hover:bg-gray-50 text-sm">
+                        <button className={`w-full ${currentLanguage === 'ar' ? 'text-right' : 'text-left'} px-2 py-1 rounded hover:bg-gray-50 text-sm`}>
                           {t(`sidebar.${sub.toLowerCase()}`)}
                         </button>
                       </li>
@@ -103,7 +103,7 @@ export default function Sidebar() {
                 )}
               </div>
             ) : (
-              <button className="w-full px-3 py-2 rounded hover:bg-gray-100 text-right transition">
+              <button className={`w-full px-3 py-2 rounded hover:bg-gray-100 transition ${currentLanguage === 'ar' ? 'text-right' : 'text-left'}`}>
                 {t(`sidebar.${cat.name}`)}
               </button>
             )}

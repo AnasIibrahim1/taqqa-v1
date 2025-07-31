@@ -24,7 +24,7 @@ const getToastStyles = (type: string) => {
     padding: "12px 16px",
     borderRadius: "8px",
     boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-    minWidth: "300px",
+    minWidth: "100px",
     maxWidth: "400px",
     fontSize: "14px",
     fontWeight: "500",
