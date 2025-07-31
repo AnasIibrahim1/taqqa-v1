@@ -100,7 +100,7 @@ export default function CheckoutPage() {
         "/": t("breadcrumb.cart"),
           "/checkout": t("breadcrumb.checkout")
       }} />
-      <div style={{ display: "flex", gap: 32, marginTop: 32 }}>
+      <div style={{ display: "flex", flexDirection: window.innerWidth < 750 ? "column" : "row", gap: 32, marginTop: 32 }}>
         {/* Left Section - Billing Details */}
         <div style={{ flex: 2 }}>
           <h2 style={{ fontSize: "2rem", fontWeight: "semibold", marginBottom: "2rem" }}>{t("checkout.billingDetails")}</h2>
@@ -299,10 +299,10 @@ export default function CheckoutPage() {
             </div>
 
             {/* Payment Methods */}
-            <div style={{ marginBottom: 20 }}>
+            <div style={{ marginBottom: 20, }}>
               <h4 style={{ fontWeight: 600, marginBottom: 12 }}>{t("checkout.paymentMethod")}</h4>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", flexWrap:'wrap' }}>
                   <input
                     type="radio"
                     name="payment"
@@ -343,7 +343,7 @@ export default function CheckoutPage() {
 
             {/* Coupon Section */}
             <div style={{ marginBottom: 20 }}>
-              <div style={{ display: "flex", gap: 8 }}>
+              <div style={{ display: "flex", gap: 8, flexWrap:'wrap' }}>
                 <input
                   type="text"
                   placeholder={t("checkout.couponCode")}
