@@ -219,7 +219,6 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <Input
-                      type="tel"
                       placeholder={t("contact.yourPhone")}
                       value={formData.phone}
                       onChange={handleInputChange("phone")}
