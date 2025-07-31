@@ -31,6 +31,13 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <style>{`
+        @media (max-width: 600px) {
+          html, body, h1, h2, h3, h4, h5, h6, p, div, span, a, button, input, label {
+            font-size: 17px !important;
+          }
+        }
+      `}</style>
       <body>
         <LanguageProvider>
           <CartProvider>

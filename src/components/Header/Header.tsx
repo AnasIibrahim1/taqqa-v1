@@ -718,11 +718,20 @@ WebkitBackdropFilter: "blur(9.5px)",
           }
         }
         @media (max-width: 600px) {
-          header {
-            min-width: 0;
+          header, header * {
+            font-size: 13px !important;
           }
+          .header-desktop-nav a, .header-desktop-nav, .header-desktop, .header-desktop * {
+            font-size: 15px !important;
+          }
+          .user-dropdown, .user-dropdown * {
+            font-size: 15px !important;
+          }
+            .header-hamburger span{
+              font-size: 25px !important;
+            }
           .header-mobile nav a {
-            font-size: 1.1rem;
+            font-size: 17px !important;
           }
         }
       `}</style>

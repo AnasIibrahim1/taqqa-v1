@@ -104,6 +104,9 @@ export default function Footer() {
           }
         }
         @media (max-width: 600px) {
+          footer, footer * {
+            font-size: 13px !important;
+          }
           footer > div {
             flex-direction: column !important;
             align-items: stretch !important;
