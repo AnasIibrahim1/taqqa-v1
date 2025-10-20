@@ -1,4 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taqqa E-Commerce Platform
+
+A modern, full-featured e-commerce web application built with Next.js 15 and React 19. Taqqa offers a seamless shopping experience with multi-language support, real-time cart management, and a beautiful responsive UI.
+
+## ✨ Features
+
+- 🛍️ **Complete E-Commerce Functionality**: Product catalog, categories, cart, checkout, and wishlist
+- 🌐 **Multi-Language Support**: English and Arabic (RTL support)
+- ⚡ **Flash Sales & Best Sellers**: Dynamic product showcases with countdown timers
+- 👤 **User Account Management**: Sign in, profile, and order tracking
+- 🎨 **Modern UI/UX**: Responsive design with Tailwind CSS and Framer Motion animations
+- 📱 **Mobile-First Design**: Optimized for all screen sizes
+- 🔍 **Search & Filter**: Advanced product search and category filtering
+- ⭐ **Product Reviews**: Star ratings and customer feedback
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS 4
+- **Animations**: Framer Motion
+- **Language**: TypeScript
+- **Icons & Images**: SVG assets
 
 ## Getting Started
 
